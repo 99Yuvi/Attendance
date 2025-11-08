@@ -1,0 +1,1807 @@
+Return-Path: <hr@99isolutions.com>
+Delivered-To: KRIPALSINGH@99isolutions.co.in
+Received: from host.99isolutions.in
+	by host.99isolutions.in with LMTP
+	id boCeOXB8f2d7TgAAUJ7LQw
+	(envelope-from <hr@99isolutions.com>)
+	for <KRIPALSINGH@99isolutions.co.in>; Thu, 09 Jan 2025 13:06:16 +0530
+Return-path: <hr@99isolutions.com>
+Envelope-to: KRIPALSINGH@99isolutions.co.in
+Delivery-date: Thu, 09 Jan 2025 13:06:16 +0530
+Received: from mail-qv1-f67.google.com ([209.85.219.67]:48253)
+	by host.99isolutions.in with esmtps  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256
+	(Exim 4.95)
+	(envelope-from <hr@99isolutions.com>)
+	id 1tVn51-00054Q-Q0
+	for KRIPALSINGH@99isolutions.co.in;
+	Thu, 09 Jan 2025 13:06:16 +0530
+Received: by mail-qv1-f67.google.com with SMTP id 6a1803df08f44-6dcdf23b4edso5237636d6.0
+        for <KRIPALSINGH@99isolutions.co.in>; Wed, 08 Jan 2025 23:35:25 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=99isolutions-com.20230601.gappssmtp.com; s=20230601; t=1736408103; x=1737012903; darn=99isolutions.co.in;
+        h=to:subject:message-id:date:from:mime-version:from:to:cc:subject
+         :date:message-id:reply-to;
+        bh=o8SjzI4WAjV+5EvxOkdeXY6k66tHS2k6/4nLAvw6P4E=;
+        b=GLWaMFdlPCq3KXiv9rnddhitUMlyDfMjACLKRybv3YmYDUiSBVIYlgTa4VaNMW7uGN
+         MNP5rjHpmeJAoy8bqFtKheQzlWo3SYJgfThFTb2TgK2jk21mp3oBXwvTyBLGiwkemKWI
+         hAoGBeGCq17uOeXppLhf4O8kDbWOUloUr4e3z3otxL4BpCT7xdP587DaE6r9Vw0L54Zs
+         bvE6sFjqvcVW++ieVdHRVH7Wj5yE6o6pLQZyrPHG5NxluRreHaj0mCxxSEH5GogGHg5w
+         WGsaG8O93ADWEY0zF7zBnke64ws+uf0plX//ow2Hzz26X0BcQZUv90TR16Vcfp+/YH2a
+         wV8A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20230601; t=1736408103; x=1737012903;
+        h=to:subject:message-id:date:from:mime-version:x-gm-message-state
+         :from:to:cc:subject:date:message-id:reply-to;
+        bh=o8SjzI4WAjV+5EvxOkdeXY6k66tHS2k6/4nLAvw6P4E=;
+        b=ZA3MLRdsEBVsLrPLNkIMYuPlCukObI70RvUT3c8lSs689+wJG0905py5SB2hKpMXDC
+         XuEI0OMQUyz29lOBOZlaohrJN6Xt8J6PYe+Q1KwrPBuMoT/stVM96TdeYVGnx53d9aTX
+         bvtZff9Ce0QyayBIgiVS9dFbo4UvSq4uPYI5L6WYxk9KjWoAr3xOP4cJa245RyMKeyFQ
+         HyoHCADKyNdz1ohSVc3rl0CPHmz640hYkFAIhQphZkOKGjDu7K1IAGhnfGtUS8xKc+x6
+         fqYMj9/fX88AIhzqYYmbd77Eu+w7pF9N0UAdj4VZVyLbnTkq+sbHCtcjg0jkGbOlLYMU
+         b2yw==
+X-Gm-Message-State: AOJu0YwFceXGcVvGnNEwoSyQvBrcgEUNboR6nFMZCROuWH4/JprMNK/B
+	+NjN43I6xv+D8eWmuoYBOLhyeJJHvIQiYuJ+RUf44DF5bCbRX55nFf7A5U/jG89FCn5CsIwUnjU
+	AD2LgsolFJTXpon1m9V1pSfQtrhjxzmKEtdj+un57pomhD5F1r14l4H58RjQ=
+X-Gm-Gg: ASbGncuPRiIh3WTuWTxybsg+kZYq4XWWLveGeMbL1AcPcLBr3+AcCcgwpWGWq1p48bi
+	NAY3N4fLB/k1zsddQ8OanJ9xLfTd3ciEBGcZk
+X-Google-Smtp-Source: AGHT+IE6O0wbNSJp0yNa7TEFsGzR0T+ubKFjV2+KuLbvYHIQR7DTEDMHvPh7eIErBc39lZcB7+9exh/SYu3XoeCn3qA=
+X-Received: by 2002:ad4:5aeb:0:b0:6d4:211c:dff0 with SMTP id
+ 6a1803df08f44-6df9b250004mr97332486d6.29.1736408102767; Wed, 08 Jan 2025
+ 23:35:02 -0800 (PST)
+MIME-Version: 1.0
+From: HR -99isolutions <hr@99isolutions.com>
+Date: Thu, 9 Jan 2025 13:04:51 +0530
+X-Gm-Features: AbW1kvYntDzrbmlFEzncmXbbyNxkGa_FFzADBq556AwZf4A3xchP150koRnhhTY
+Message-ID: <CAANRUYSa79RzKoBEd5Fw-vqc1T2ich7En=pQ7-0EehJuvizEPg@mail.gmail.com>
+Subject: ATTENDANCE SHEET -DECEMBER
+To: KRIPALSINGH@99isolutions.co.in
+Content-Type: multipart/alternative; boundary="0000000000002698a2062b410486"
+X-Spam-Status: No, score=
+X-Spam-Score: 
+X-Spam-Bar: 
+X-Ham-Report: 
+X-Spam-Flag: NO
+
+--0000000000002698a2062b410486
+Content-Type: text/plain; charset="UTF-8"
+
+NAME LEAVE HALF DAY (NOT COMP.WH'S/PURPLE QUATER(10:10)/BLUE MONTH WORKING
+DAYS PL WH'S E.HR'S UNINFORMED OPTIONAL LEAVE BLACK(HALF DAY+LATE COMING
+KRIPAL 3 0 3 31 21 1 181 BDAE-TOOK 5
+Dept. IT Name KRIPAL SINGH
+Date 2024-12-01~2024-12-31 User ID 22
+Absence
+(Day) Leave
+(Day) Trip
+(Day) Work
+(Day) Overtime(hrs.) Late Early
+Normal Special (Times) (Minute) (Times) (Minute)
+31 0 0 0 0.3 0.0 0 0 0 0
+
+Time Card
+Date/
+Weekday Before Noon After Noon Overtime
+In Out In Out In Out
+01 Su
+02 Mo   09:55       19:06 09:11
+03 Tu   10:15       19:33 09:18
+04 We             00:00
+05 Th   09:44       19:19 09:35
+06 Fr   10:20       19:51 09:31
+07 Sa             00:00
+08 Su             00:00
+09 Mo   09:57       19:17 09:20
+10 Tu   09:39       21:37 11:58
+11 We   10:24       19:09 08:45
+12 Th   10:09       19:10 09:01
+13 Fr   10:26       20:00 09:34
+14 Sa             00:00
+15 Su             00:00
+16 Mo   09:55       19:12 09:17
+17 Tu   10:07       19:17 09:10
+18 We   10:10       21:47 11:37
+19 Th   10:20       18:39 08:19
+20 Fr   10:18       19:18 09:00
+21 Sa             00:00
+22 Su             00:00
+23 Mo   10:56       19:22 08:26
+24 Tu   11:07       19:15 08:08
+25 We   10:42       15:52 05:10
+26 Th   10:54       19:13 08:19
+27 Fr   11:24       19:14 07:50
+28 Sa   09:58       20:00 10:02
+29 Su             00:00
+30 Mo             00:00
+31 Tu             00:00
+
+--0000000000002698a2062b410486
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<div dir=3D"ltr"><table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" wi=
+dth=3D"1319" style=3D"border-collapse:collapse;width:990pt">
+ <colgroup><col width=3D"110" style=3D"width:83pt">
+ <col width=3D"64" style=3D"width:48pt">
+ <col width=3D"236" style=3D"width:177pt">
+ <col width=3D"135" style=3D"width:101pt">
+ <col width=3D"64" style=3D"width:48pt">
+ <col width=3D"117" style=3D"width:88pt">
+ <col width=3D"55" style=3D"width:41pt">
+ <col width=3D"52" style=3D"width:39pt">
+ <col width=3D"51" style=3D"width:38pt">
+ <col width=3D"121" style=3D"width:91pt">
+ <col width=3D"106" style=3D"width:80pt">
+ <col width=3D"208" style=3D"width:156pt">
+ </colgroup><tbody><tr height=3D"20" style=3D"height:15pt">
+
+  <td height=3D"20" class=3D"gmail-xl65" width=3D"110" style=3D"height:15pt=
+;width:83pt;font-weight:700;text-align:center;padding:0px;color:black;font-=
+size:11pt;font-family:Calibri,sans-serif;vertical-align:bottom;border:none"=
+>NAME</td>
+  <td class=3D"gmail-xl65" width=3D"64" style=3D"width:48pt;font-weight:700=
+;text-align:center;padding:0px;color:black;font-size:11pt;font-family:Calib=
+ri,sans-serif;vertical-align:bottom;border:none">LEAVE</td>
+  <td class=3D"gmail-xl65" width=3D"236" style=3D"width:177pt;font-weight:7=
+00;text-align:center;padding:0px;color:black;font-size:11pt;font-family:Cal=
+ibri,sans-serif;vertical-align:bottom;border:none">HALF DAY (NOT COMP.WH&#3=
+9;S/<font class=3D"gmail-font8" style=3D"color:rgb(112,48,160);font-size:11=
+pt;text-decoration-line:underline">PURPLE</font></td>
+  <td class=3D"gmail-xl65" width=3D"135" style=3D"width:101pt;font-weight:7=
+00;text-align:center;padding:0px;color:black;font-size:11pt;font-family:Cal=
+ibri,sans-serif;vertical-align:bottom;border:none">QUATER(10:10)/<font clas=
+s=3D"gmail-font7" style=3D"color:rgb(0,32,96);font-size:11pt;text-decoratio=
+n-line:underline">BLUE</font></td>
+  <td class=3D"gmail-xl65" width=3D"64" style=3D"width:48pt;font-weight:700=
+;text-align:center;padding:0px;color:black;font-size:11pt;font-family:Calib=
+ri,sans-serif;vertical-align:bottom;border:none">MONTH</td>
+  <td class=3D"gmail-xl65" width=3D"117" style=3D"width:88pt;font-weight:70=
+0;text-align:center;padding:0px;color:black;font-size:11pt;font-family:Cali=
+bri,sans-serif;vertical-align:bottom;border:none">WORKING DAYS</td>
+  <td class=3D"gmail-xl65" width=3D"55" style=3D"width:41pt;font-weight:700=
+;text-align:center;padding:0px;color:black;font-size:11pt;font-family:Calib=
+ri,sans-serif;vertical-align:bottom;border:none">PL</td>
+  <td class=3D"gmail-xl65" width=3D"52" style=3D"width:39pt;font-weight:700=
+;text-align:center;padding:0px;color:black;font-size:11pt;font-family:Calib=
+ri,sans-serif;vertical-align:bottom;border:none">WH&#39;S</td>
+  <td class=3D"gmail-xl65" width=3D"51" style=3D"width:38pt;font-weight:700=
+;text-align:center;padding:0px;color:black;font-size:11pt;font-family:Calib=
+ri,sans-serif;vertical-align:bottom;border:none"><a href=3D"http://E.HR">E.=
+HR</a>&#39;S</td>
+  <td class=3D"gmail-xl65" width=3D"121" style=3D"width:91pt;font-weight:70=
+0;text-align:center;padding:0px;color:black;font-size:11pt;font-family:Cali=
+bri,sans-serif;vertical-align:bottom;border:none">UNINFORMED</td>
+  <td class=3D"gmail-xl65" width=3D"106" style=3D"width:80pt;font-weight:70=
+0;text-align:center;padding:0px;color:black;font-size:11pt;font-family:Cali=
+bri,sans-serif;vertical-align:bottom;border:none">OPTIONAL LEAVE</td>
+  <td class=3D"gmail-xl65" width=3D"208" style=3D"width:156pt;font-weight:7=
+00;text-align:center;padding:0px;color:black;font-size:11pt;font-family:Cal=
+ibri,sans-serif;vertical-align:bottom;border:none"><font class=3D"gmail-fon=
+t6" style=3D"color:windowtext;font-size:11pt;text-decoration-line:underline=
+">BLACK</font><font class=3D"gmail-font5" style=3D"font-size:11pt">(HALF DA=
+Y+LATE COMING</font></td>
+
+ </tr>
+</tbody></table><table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" wid=
+th=3D"1319" style=3D"border-collapse:collapse;width:990pt">
+ <colgroup><col width=3D"110" style=3D"width:83pt">
+ <col width=3D"64" style=3D"width:48pt">
+ <col width=3D"236" style=3D"width:177pt">
+ <col width=3D"135" style=3D"width:101pt">
+ <col width=3D"64" style=3D"width:48pt">
+ <col width=3D"117" style=3D"width:88pt">
+ <col width=3D"55" style=3D"width:41pt">
+ <col width=3D"52" style=3D"width:39pt">
+ <col width=3D"51" style=3D"width:38pt">
+ <col width=3D"121" style=3D"width:91pt">
+ <col width=3D"106" style=3D"width:80pt">
+ <col width=3D"208" style=3D"width:156pt">
+ </colgroup><tbody><tr height=3D"20" style=3D"height:15pt">
+
+  <td height=3D"20" class=3D"gmail-xl65" width=3D"110" style=3D"height:15pt=
+;width:83pt;padding:0px;color:black;font-size:11pt;font-family:Calibri,sans=
+-serif;vertical-align:bottom;border:none">KRIPAL</td>
+  <td class=3D"gmail-xl66" width=3D"64" style=3D"width:48pt;text-align:cent=
+er;padding:0px;color:black;font-size:11pt;font-family:Calibri,sans-serif;ve=
+rtical-align:bottom;border:none">3</td>
+  <td class=3D"gmail-xl66" width=3D"236" style=3D"width:177pt;text-align:ce=
+nter;padding:0px;color:black;font-size:11pt;font-family:Calibri,sans-serif;=
+vertical-align:bottom;border:none">0</td>
+  <td class=3D"gmail-xl66" width=3D"135" style=3D"width:101pt;text-align:ce=
+nter;padding:0px;color:black;font-size:11pt;font-family:Calibri,sans-serif;=
+vertical-align:bottom;border:none">3</td>
+  <td class=3D"gmail-xl66" width=3D"64" style=3D"width:48pt;text-align:cent=
+er;padding:0px;color:black;font-size:11pt;font-family:Calibri,sans-serif;ve=
+rtical-align:bottom;border:none">31</td>
+  <td class=3D"gmail-xl66" width=3D"117" style=3D"width:88pt;text-align:cen=
+ter;padding:0px;color:black;font-size:11pt;font-family:Calibri,sans-serif;v=
+ertical-align:bottom;border:none">21</td>
+  <td class=3D"gmail-xl66" width=3D"55" style=3D"width:41pt;text-align:cent=
+er;padding:0px;color:black;font-size:11pt;font-family:Calibri,sans-serif;ve=
+rtical-align:bottom;border:none">1</td>
+  <td class=3D"gmail-xl66" width=3D"52" style=3D"width:39pt;text-align:cent=
+er;padding:0px;color:black;font-size:11pt;font-family:Calibri,sans-serif;ve=
+rtical-align:bottom;border:none">181</td>
+  <td width=3D"51" style=3D"width:38pt;padding:0px;color:black;font-size:11=
+pt;font-family:Calibri,sans-serif;vertical-align:bottom;border:none"></td>
+  <td width=3D"121" style=3D"width:91pt;padding:0px;color:black;font-size:1=
+1pt;font-family:Calibri,sans-serif;vertical-align:bottom;border:none"></td>
+  <td class=3D"gmail-xl66" width=3D"106" style=3D"width:80pt;text-align:cen=
+ter;padding:0px;color:black;font-size:11pt;font-family:Calibri,sans-serif;v=
+ertical-align:bottom;border:none">BDAE-TOOK</td>
+  <td class=3D"gmail-xl66" width=3D"208" style=3D"width:156pt;text-align:ce=
+nter;padding:0px;color:black;font-size:11pt;font-family:Calibri,sans-serif;=
+vertical-align:bottom;border:none">5</td>
+
+ </tr>
+</tbody></table><table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" wid=
+th=3D"1024" style=3D"border-collapse:collapse;width:768pt">
+
+ <colgroup><col width=3D"64" span=3D"16" style=3D"width:48pt">
+ </colgroup><tbody><tr height=3D"20" style=3D"height:15pt">
+  <td height=3D"20" class=3D"gmail-xl65" width=3D"64" style=3D"height:15pt;=
+width:48pt;color:blue;font-size:8pt;text-align:center;vertical-align:middle=
+;border:0.5pt solid rgb(0,0,253);padding:0px;font-family:Calibri,sans-serif=
+">Dept.</td>
+  <td colspan=3D"7" class=3D"gmail-xl107" width=3D"448" style=3D"border-rig=
+ht:0.5pt solid rgb(0,0,253);border-left:none;width:336pt;color:blue;font-si=
+ze:9pt;text-align:center;vertical-align:middle;border-top:0.5pt solid rgb(0=
+,0,253);border-bottom:0.5pt solid rgb(0,0,253);padding:0px;font-family:Cali=
+bri,sans-serif">IT</td>
+  <td class=3D"gmail-xl65" width=3D"64" style=3D"border-left:none;width:48p=
+t;color:blue;font-size:8pt;text-align:center;vertical-align:middle;border-t=
+op:0.5pt solid rgb(0,0,253);border-right:0.5pt solid rgb(0,0,253);border-bo=
+ttom:0.5pt solid rgb(0,0,253);padding:0px;font-family:Calibri,sans-serif">N=
+ame</td>
+  <td colspan=3D"5" class=3D"gmail-xl110" width=3D"320" style=3D"border-lef=
+t:none;width:240pt;color:blue;font-size:9pt;text-align:center;vertical-alig=
+n:middle;border-top:0.5pt solid rgb(0,0,253);border-right:0.5pt solid rgb(0=
+,0,253);border-bottom:0.5pt solid rgb(0,0,253);padding:0px;font-family:Cali=
+bri,sans-serif">KRIPAL
+  SINGH</td>
+  <td width=3D"64" style=3D"width:48pt;padding:0px;color:black;font-size:11=
+pt;font-family:Calibri,sans-serif;vertical-align:bottom;border:none"></td>
+  <td width=3D"64" style=3D"width:48pt;padding:0px;color:black;font-size:11=
+pt;font-family:Calibri,sans-serif;vertical-align:bottom;border:none"></td>
+ </tr>
+ <tr height=3D"20" style=3D"height:15pt">
+  <td height=3D"20" class=3D"gmail-xl65" style=3D"height:15pt;border-top:no=
+ne;color:blue;font-size:8pt;text-align:center;vertical-align:middle;border-=
+right:0.5pt solid rgb(0,0,253);border-bottom:0.5pt solid rgb(0,0,253);borde=
+r-left:0.5pt solid rgb(0,0,253);padding:0px;font-family:Calibri,sans-serif"=
+>Date</td>
+  <td colspan=3D"7" class=3D"gmail-xl111" style=3D"border-right:0.5pt solid=
+ rgb(0,0,253);border-left:none;color:blue;font-size:9pt;vertical-align:midd=
+le;border-top:0.5pt solid rgb(0,0,253);border-bottom:0.5pt solid rgb(0,0,25=
+3);padding:0px;font-family:Calibri,sans-serif">2024-12-01~2024-12-31</td>
+  <td class=3D"gmail-xl65" style=3D"border-top:none;border-left:none;color:=
+blue;font-size:8pt;text-align:center;vertical-align:middle;border-right:0.5=
+pt solid rgb(0,0,253);border-bottom:0.5pt solid rgb(0,0,253);padding:0px;fo=
+nt-family:Calibri,sans-serif">User ID</td>
+  <td colspan=3D"5" class=3D"gmail-xl110" style=3D"border-left:none;color:b=
+lue;font-size:9pt;text-align:center;vertical-align:middle;border-top:0.5pt =
+solid rgb(0,0,253);border-right:0.5pt solid rgb(0,0,253);border-bottom:0.5p=
+t solid rgb(0,0,253);padding:0px;font-family:Calibri,sans-serif">22</td>
+  <td style=3D"padding:0px;color:black;font-size:11pt;font-family:Calibri,s=
+ans-serif;vertical-align:bottom;border:none"></td>
+  <td style=3D"padding:0px;color:black;font-size:11pt;font-family:Calibri,s=
+ans-serif;vertical-align:bottom;border:none"></td>
+ </tr>
+ <tr height=3D"20" style=3D"height:15pt">
+  <td rowspan=3D"2" height=3D"40" class=3D"gmail-xl95" width=3D"64" style=
+=3D"height:30pt;border-top:none;width:48pt;color:blue;font-size:8pt;text-al=
+ign:center;vertical-align:middle;border-right:0.5pt solid rgb(0,0,253);bord=
+er-bottom:0.5pt solid rgb(0,0,253);border-left:0.5pt solid rgb(0,0,253);pad=
+ding:0px;font-family:Calibri,sans-serif">Absence<br>
+    (Day)</td>
+  <td rowspan=3D"2" class=3D"gmail-xl96" width=3D"64" style=3D"border-botto=
+m:0.5pt solid rgb(0,0,253);border-top:none;width:48pt;color:blue;font-size:=
+8pt;text-align:center;vertical-align:middle;border-right:none;border-left:0=
+.5pt solid rgb(0,0,253);padding:0px;font-family:Calibri,sans-serif">Leave<b=
+r>
+    (Day)</td>
+  <td colspan=3D"2" rowspan=3D"2" class=3D"gmail-xl96" width=3D"128" style=
+=3D"border:0.5pt solid rgb(0,0,253);width:96pt;color:blue;font-size:8pt;tex=
+t-align:center;vertical-align:middle;padding:0px;font-family:Calibri,sans-s=
+erif">Trip<br>
+    (Day)</td>
+  <td rowspan=3D"2" class=3D"gmail-xl96" width=3D"64" style=3D"border-botto=
+m:0.5pt solid rgb(0,0,253);border-top:none;width:48pt;color:blue;font-size:=
+8pt;text-align:center;vertical-align:middle;border-right:none;border-left:0=
+.5pt solid rgb(0,0,253);padding:0px;font-family:Calibri,sans-serif">Work<br=
+>
+    (Day)</td>
+  <td colspan=3D"3" class=3D"gmail-xl100" width=3D"192" style=3D"border:0.5=
+pt solid rgb(0,0,253);width:144pt;color:blue;font-size:8pt;text-align:cente=
+r;vertical-align:middle;padding:0px;font-family:Calibri,sans-serif">Overtim=
+e(hrs.)</td>
+  <td colspan=3D"3" class=3D"gmail-xl103" width=3D"192" style=3D"border-rig=
+ht:0.5pt solid rgb(0,0,253);border-left:none;width:144pt;color:blue;font-si=
+ze:8pt;text-align:center;vertical-align:middle;border-top:0.5pt solid rgb(0=
+,0,253);border-bottom:0.5pt solid rgb(0,0,253);padding:0px;font-family:Cali=
+bri,sans-serif">Late</td>
+  <td colspan=3D"3" class=3D"gmail-xl104" width=3D"192" style=3D"border-rig=
+ht:0.5pt solid rgb(0,0,253);width:144pt;color:blue;font-size:8pt;text-align=
+:center;vertical-align:middle;border-top:0.5pt solid rgb(0,0,253);border-bo=
+ttom:0.5pt solid rgb(0,0,253);border-left:none;padding:0px;font-family:Cali=
+bri,sans-serif">Early</td>
+  <td style=3D"padding:0px;color:black;font-size:11pt;font-family:Calibri,s=
+ans-serif;vertical-align:bottom;border:none"></td>
+  <td style=3D"padding:0px;color:black;font-size:11pt;font-family:Calibri,s=
+ans-serif;vertical-align:bottom;border:none"></td>
+ </tr>
+ <tr height=3D"20" style=3D"height:15pt">
+  <td colspan=3D"2" height=3D"20" class=3D"gmail-xl105" style=3D"border:0.5=
+pt solid rgb(0,0,253);height:15pt;color:blue;font-size:8pt;text-align:cente=
+r;vertical-align:middle;padding:0px;font-family:Calibri,sans-serif">Normal<=
+/td>
+  <td class=3D"gmail-xl65" style=3D"border-top:none;border-left:none;color:=
+blue;font-size:8pt;text-align:center;vertical-align:middle;border-right:0.5=
+pt solid rgb(0,0,253);border-bottom:0.5pt solid rgb(0,0,253);padding:0px;fo=
+nt-family:Calibri,sans-serif">Special</td>
+  <td class=3D"gmail-xl65" style=3D"border-top:none;border-left:none;color:=
+blue;font-size:8pt;text-align:center;vertical-align:middle;border-right:0.5=
+pt solid rgb(0,0,253);border-bottom:0.5pt solid rgb(0,0,253);padding:0px;fo=
+nt-family:Calibri,sans-serif">(Times)</td>
+  <td colspan=3D"2" class=3D"gmail-xl105" style=3D"border-right:0.5pt solid=
+ rgb(0,0,253);border-left:none;color:blue;font-size:8pt;text-align:center;v=
+ertical-align:middle;border-top:0.5pt solid rgb(0,0,253);border-bottom:0.5p=
+t solid rgb(0,0,253);padding:0px;font-family:Calibri,sans-serif">(Minute)</=
+td>
+  <td colspan=3D"2" class=3D"gmail-xl105" style=3D"border-right:0.5pt solid=
+ rgb(0,0,253);border-left:none;color:blue;font-size:8pt;text-align:center;v=
+ertical-align:middle;border-top:0.5pt solid rgb(0,0,253);border-bottom:0.5p=
+t solid rgb(0,0,253);padding:0px;font-family:Calibri,sans-serif">(Times)</t=
+d>
+  <td class=3D"gmail-xl65" style=3D"border-top:none;border-left:none;color:=
+blue;font-size:8pt;text-align:center;vertical-align:middle;border-right:0.5=
+pt solid rgb(0,0,253);border-bottom:0.5pt solid rgb(0,0,253);padding:0px;fo=
+nt-family:Calibri,sans-serif">(Minute)</td>
+  <td style=3D"padding:0px;color:black;font-size:11pt;font-family:Calibri,s=
+ans-serif;vertical-align:bottom;border:none"></td>
+  <td style=3D"padding:0px;color:black;font-size:11pt;font-family:Calibri,s=
+ans-serif;vertical-align:bottom;border:none"></td>
+ </tr>
+ <tr height=3D"20" style=3D"height:15pt">
+  <td height=3D"20" class=3D"gmail-xl66" style=3D"height:15pt;border-top:no=
+ne;color:blue;font-size:9pt;text-align:center;border-right:0.5pt solid rgb(=
+0,0,253);border-bottom:0.5pt solid rgb(0,0,253);border-left:0.5pt solid rgb=
+(0,0,253);padding:0px;font-family:Calibri,sans-serif;vertical-align:bottom"=
+>31</td>
+  <td class=3D"gmail-xl67" style=3D"border-top:none;border-left:none;color:=
+blue;font-size:9pt;text-align:center;border-right:none;border-bottom:0.5pt =
+solid rgb(0,0,253);padding:0px;font-family:Calibri,sans-serif;vertical-alig=
+n:bottom">0</td>
+  <td colspan=3D"2" class=3D"gmail-xl67" style=3D"border:0.5pt solid rgb(0,=
+0,253);color:blue;font-size:9pt;text-align:center;padding:0px;font-family:C=
+alibri,sans-serif;vertical-align:bottom">0</td>
+  <td class=3D"gmail-xl68" style=3D"border-top:none;border-left:none;color:=
+blue;font-size:9pt;text-align:center;border-right:none;border-bottom:0.5pt =
+solid rgb(0,0,253);padding:0px;font-family:Calibri,sans-serif;vertical-alig=
+n:bottom">0</td>
+  <td colspan=3D"2" class=3D"gmail-xl67" style=3D"border:0.5pt solid rgb(0,=
+0,253);color:blue;font-size:9pt;text-align:center;padding:0px;font-family:C=
+alibri,sans-serif;vertical-align:bottom">0.3</td>
+  <td class=3D"gmail-xl66" style=3D"border-top:none;border-left:none;color:=
+blue;font-size:9pt;text-align:center;border-right:0.5pt solid rgb(0,0,253);=
+border-bottom:0.5pt solid rgb(0,0,253);padding:0px;font-family:Calibri,sans=
+-serif;vertical-align:bottom">0.0</td>
+  <td class=3D"gmail-xl66" style=3D"border-top:none;border-left:none;color:=
+blue;font-size:9pt;text-align:center;border-right:0.5pt solid rgb(0,0,253);=
+border-bottom:0.5pt solid rgb(0,0,253);padding:0px;font-family:Calibri,sans=
+-serif;vertical-align:bottom">0</td>
+  <td colspan=3D"2" class=3D"gmail-xl67" style=3D"border-right:0.5pt solid =
+rgb(0,0,253);border-left:none;color:blue;font-size:9pt;text-align:center;bo=
+rder-top:0.5pt solid rgb(0,0,253);border-bottom:0.5pt solid rgb(0,0,253);pa=
+dding:0px;font-family:Calibri,sans-serif;vertical-align:bottom">0</td>
+  <td colspan=3D"2" class=3D"gmail-xl67" style=3D"border-right:0.5pt solid =
+rgb(0,0,253);border-left:none;color:blue;font-size:9pt;text-align:center;bo=
+rder-top:0.5pt solid rgb(0,0,253);border-bottom:0.5pt solid rgb(0,0,253);pa=
+dding:0px;font-family:Calibri,sans-serif;vertical-align:bottom">0</td>
+  <td class=3D"gmail-xl66" style=3D"border-top:none;border-left:none;color:=
+blue;font-size:9pt;text-align:center;border-right:0.5pt solid rgb(0,0,253);=
+border-bottom:0.5pt solid rgb(0,0,253);padding:0px;font-family:Calibri,sans=
+-serif;vertical-align:bottom">0</td>
+  <td style=3D"padding:0px;color:black;font-size:11pt;font-family:Calibri,s=
+ans-serif;vertical-align:bottom;border:none"></td>
+  <td style=3D"padding:0px;color:black;font-size:11pt;font-family:Calibri,s=
+ans-serif;vertical-align:bottom;border:none"></td>
+ </tr>
+ <tr height=3D"20" style=3D"height:15pt">
+  <td colspan=3D"14" height=3D"20" class=3D"gmail-xl121" style=3D"height:15=
+pt;color:black;font-size:9pt;text-align:center;vertical-align:middle;border=
+-top:0.5pt solid rgb(0,0,253);border-right:none;border-bottom:0.5pt solid r=
+gb(0,0,253);border-left:none;padding:0px;font-family:Calibri,sans-serif">=
+=C2=A0</td>
+  <td style=3D"padding:0px;color:black;font-size:11pt;font-family:Calibri,s=
+ans-serif;vertical-align:bottom;border:none"></td>
+  <td style=3D"padding:0px;color:black;font-size:11pt;font-family:Calibri,s=
+ans-serif;vertical-align:bottom;border:none"></td>
+ </tr>
+ <tr height=3D"20" style=3D"height:15pt">
+  <td colspan=3D"14" height=3D"20" class=3D"gmail-xl122" style=3D"height:15=
+pt;color:blue;font-weight:700;text-align:center;vertical-align:middle;borde=
+r:0.5pt solid rgb(0,0,253);padding:0px;font-size:11pt;font-family:Calibri,s=
+ans-serif">Time Card</td>
+  <td style=3D"padding:0px;color:black;font-size:11pt;font-family:Calibri,s=
+ans-serif;vertical-align:bottom;border:none"></td>
+  <td style=3D"padding:0px;color:black;font-size:11pt;font-family:Calibri,s=
+ans-serif;vertical-align:bottom;border:none"></td>
+ </tr>
+ <tr height=3D"20" style=3D"height:15pt">
+  <td rowspan=3D"2" height=3D"40" class=3D"gmail-xl124" width=3D"64" style=
+=3D"height:30pt;border-top:none;width:48pt;color:blue;font-size:9pt;text-al=
+ign:center;vertical-align:middle;border-right:0.5pt solid rgb(0,0,253);bord=
+er-bottom:0.5pt solid rgb(0,0,253);border-left:0.5pt solid rgb(0,0,253);pad=
+ding:0px;font-family:Calibri,sans-serif">Date/<br>
+    Weekday</td>
+  <td colspan=3D"5" class=3D"gmail-xl107" style=3D"border-right:0.5pt solid=
+ rgb(0,0,253);border-left:none;color:blue;font-size:9pt;text-align:center;v=
+ertical-align:middle;border-top:0.5pt solid rgb(0,0,253);border-bottom:0.5p=
+t solid rgb(0,0,253);padding:0px;font-family:Calibri,sans-serif">Before Noo=
+n</td>
+  <td colspan=3D"4" class=3D"gmail-xl107" style=3D"border-left:none;color:b=
+lue;font-size:9pt;text-align:center;vertical-align:middle;border-top:0.5pt =
+solid rgb(0,0,253);border-right:none;border-bottom:0.5pt solid rgb(0,0,253)=
+;padding:0px;font-family:Calibri,sans-serif">After Noon</td>
+  <td colspan=3D"4" class=3D"gmail-xl107" style=3D"border:0.5pt solid rgb(0=
+,0,253);color:blue;font-size:9pt;text-align:center;vertical-align:middle;pa=
+dding:0px;font-family:Calibri,sans-serif">Overtime</td>
+  <td style=3D"padding:0px;color:black;font-size:11pt;font-family:Calibri,s=
+ans-serif;vertical-align:bottom;border:none"></td>
+  <td style=3D"padding:0px;color:black;font-size:11pt;font-family:Calibri,s=
+ans-serif;vertical-align:bottom;border:none"></td>
+ </tr>
+ <tr height=3D"20" style=3D"height:15pt">
+  <td colspan=3D"2" height=3D"20" class=3D"gmail-xl114" width=3D"128" style=
+=3D"border-right:0.5pt solid rgb(0,0,253);height:15pt;border-left:none;widt=
+h:96pt;color:blue;font-size:9pt;text-align:center;vertical-align:middle;bor=
+der-top:0.5pt solid rgb(0,0,253);border-bottom:0.5pt solid rgb(0,0,253);pad=
+ding:0px;font-family:Calibri,sans-serif">In</td>
+  <td colspan=3D"3" class=3D"gmail-xl114" width=3D"192" style=3D"border-rig=
+ht:0.5pt solid rgb(0,0,253);border-left:none;width:144pt;color:blue;font-si=
+ze:9pt;text-align:center;vertical-align:middle;border-top:0.5pt solid rgb(0=
+,0,253);border-bottom:0.5pt solid rgb(0,0,253);padding:0px;font-family:Cali=
+bri,sans-serif">Out</td>
+  <td colspan=3D"2" class=3D"gmail-xl114" width=3D"128" style=3D"border-rig=
+ht:0.5pt solid rgb(0,0,253);border-left:none;width:96pt;color:blue;font-siz=
+e:9pt;text-align:center;vertical-align:middle;border-top:0.5pt solid rgb(0,=
+0,253);border-bottom:0.5pt solid rgb(0,0,253);padding:0px;font-family:Calib=
+ri,sans-serif">In</td>
+  <td colspan=3D"2" class=3D"gmail-xl114" width=3D"128" style=3D"border-rig=
+ht:0.5pt solid rgb(0,0,253);border-left:none;width:96pt;color:blue;font-siz=
+e:9pt;text-align:center;vertical-align:middle;border-top:0.5pt solid rgb(0,=
+0,253);border-bottom:0.5pt solid rgb(0,0,253);padding:0px;font-family:Calib=
+ri,sans-serif">Out</td>
+  <td colspan=3D"2" class=3D"gmail-xl114" width=3D"128" style=3D"border-rig=
+ht:0.5pt solid rgb(0,0,253);border-left:none;width:96pt;color:blue;font-siz=
+e:9pt;text-align:center;vertical-align:middle;border-top:0.5pt solid rgb(0,=
+0,253);border-bottom:0.5pt solid rgb(0,0,253);padding:0px;font-family:Calib=
+ri,sans-serif">In</td>
+  <td colspan=3D"2" class=3D"gmail-xl114" width=3D"128" style=3D"border-rig=
+ht:0.5pt solid rgb(0,0,253);border-left:none;width:96pt;color:blue;font-siz=
+e:9pt;text-align:center;vertical-align:middle;border-top:0.5pt solid rgb(0,=
+0,253);border-bottom:0.5pt solid rgb(0,0,253);padding:0px;font-family:Calib=
+ri,sans-serif">Out</td>
+  <td style=3D"padding:0px;color:black;font-size:11pt;font-family:Calibri,s=
+ans-serif;vertical-align:bottom;border:none"></td>
+  <td style=3D"padding:0px;color:black;font-size:11pt;font-family:Calibri,s=
+ans-serif;vertical-align:bottom;border:none"></td>
+ </tr>
+ <tr height=3D"20" style=3D"height:15pt">
+  <td height=3D"20" class=3D"gmail-xl72" style=3D"height:15pt;border-top:no=
+ne;color:red;font-size:9pt;vertical-align:middle;border-right:0.5pt solid r=
+gb(0,0,253);border-bottom:0.5pt solid rgb(0,0,253);border-left:0.5pt solid =
+rgb(0,0,253);background:yellow;padding:0px;font-family:Calibri,sans-serif">=
+01 Su</td>
+  <td colspan=3D"2" class=3D"gmail-xl115" style=3D"border-left:none;color:b=
+lue;font-size:9pt;text-align:center;vertical-align:middle;border-top:0.5pt =
+solid rgb(0,0,253);border-right:0.5pt solid rgb(0,0,253);border-bottom:0.5p=
+t solid rgb(0,0,253);background:yellow;padding:0px;font-family:Calibri,sans=
+-serif">=C2=A0</td>
+  <td colspan=3D"3" class=3D"gmail-xl117" style=3D"color:black;font-size:9p=
+t;text-align:center;vertical-align:middle;border-top:0.5pt solid rgb(0,0,25=
+3);border-right:none;border-bottom:0.5pt solid rgb(0,0,253);border-left:non=
+e;background:yellow;padding:0px;font-family:Calibri,sans-serif">=C2=A0</td>
+  <td colspan=3D"2" class=3D"gmail-xl118" style=3D"color:red;font-size:9pt;=
+font-weight:700;text-align:right;vertical-align:middle;border-top:0.5pt sol=
+id rgb(0,0,253);border-right:none;border-bottom:0.5pt solid rgb(0,0,253);bo=
+rder-left:none;background:yellow;padding:0px;font-family:Calibri,sans-serif=
+">=C2=A0</td>
+  <td colspan=3D"2" class=3D"gmail-xl119" style=3D"color:windowtext;font-si=
+ze:9pt;text-align:center;vertical-align:middle;border-top:0.5pt solid rgb(0=
+,0,253);border-right:none;border-bottom:0.5pt solid rgb(0,0,253);border-lef=
+t:none;background:yellow;padding:0px;font-family:Calibri,sans-serif">=C2=A0=
+</td>
+  <td colspan=3D"2" class=3D"gmail-xl117" style=3D"color:black;font-size:9p=
+t;text-align:center;vertical-align:middle;border-top:0.5pt solid rgb(0,0,25=
+3);border-right:none;border-bottom:0.5pt solid rgb(0,0,253);border-left:non=
+e;background:yellow;padding:0px;font-family:Calibri,sans-serif">=C2=A0</td>
+  <td colspan=3D"2" class=3D"gmail-xl117" style=3D"border-right:0.5pt solid=
+ rgb(0,0,253);color:black;font-size:9pt;text-align:center;vertical-align:mi=
+ddle;border-top:0.5pt solid rgb(0,0,253);border-bottom:0.5pt solid rgb(0,0,=
+253);border-left:none;background:yellow;padding:0px;font-family:Calibri,san=
+s-serif">=C2=A0</td>
+  <td class=3D"gmail-xl73" style=3D"background:yellow;padding:0px;color:bla=
+ck;font-size:11pt;font-family:Calibri,sans-serif;vertical-align:bottom;bord=
+er:none">=C2=A0</td>
+  <td class=3D"gmail-xl73" style=3D"background:yellow;padding:0px;color:bla=
+ck;font-size:11pt;font-family:Calibri,sans-serif;vertical-align:bottom;bord=
+er:none">=C2=A0</td>
+ </tr>
+ <tr height=3D"20" style=3D"height:15pt">
+  <td height=3D"20" class=3D"gmail-xl70" style=3D"height:15pt;border-top:no=
+ne;color:blue;font-size:9pt;vertical-align:middle;border-right:0.5pt solid =
+rgb(0,0,253);border-bottom:0.5pt solid rgb(0,0,253);border-left:0.5pt solid=
+ rgb(0,0,253);padding:0px;font-family:Calibri,sans-serif">02 Mo</td>
+  <td colspan=3D"2" class=3D"gmail-xl140" style=3D"border-right:0.5pt solid=
+ rgb(0,0,253);border-left:none;color:black;font-size:9pt;text-align:center;=
+vertical-align:middle;border-top:0.5pt solid rgb(0,0,253);border-bottom:0.5=
+pt solid rgb(0,0,253);padding:0px;font-family:Calibri,sans-serif">=C2=A0</t=
+d>
+  <td colspan=3D"3" class=3D"gmail-xl140" style=3D"border-right:0.5pt solid=
+ rgb(0,0,253);border-left:none;color:black;font-size:9pt;text-align:center;=
+vertical-align:middle;border-top:0.5pt solid rgb(0,0,253);border-bottom:0.5=
+pt solid rgb(0,0,253);padding:0px;font-family:Calibri,sans-serif">09:55</td=
+>
+  <td colspan=3D"2" class=3D"gmail-xl140" style=3D"border-right:0.5pt solid=
+ rgb(0,0,253);border-left:none;color:black;font-size:9pt;text-align:center;=
+vertical-align:middle;border-top:0.5pt solid rgb(0,0,253);border-bottom:0.5=
+pt solid rgb(0,0,253);padding:0px;font-family:Calibri,sans-serif">=C2=A0</t=
+d>
+  <td colspan=3D"2" class=3D"gmail-xl140" style=3D"border-right:0.5pt solid=
+ rgb(0,0,253);border-left:none;color:black;font-size:9pt;text-align:center;=
+vertical-align:middle;border-top:0.5pt solid rgb(0,0,253);border-bottom:0.5=
+pt solid rgb(0,0,253);padding:0px;font-family:Calibri,sans-serif">=C2=A0</t=
+d>
+  <td colspan=3D"2" class=3D"gmail-xl140" style=3D"border-right:0.5pt solid=
+ rgb(0,0,253);border-left:none;color:black;font-size:9pt;text-align:center;=
+vertical-align:middle;border-top:0.5pt solid rgb(0,0,253);border-bottom:0.5=
+pt solid rgb(0,0,253);padding:0px;font-family:Calibri,sans-serif">=C2=A0</t=
+d>
+  <td colspan=3D"2" class=3D"gmail-xl140" style=3D"border-right:0.5pt solid=
+ rgb(0,0,253);border-left:none;color:black;font-size:9pt;text-align:center;=
+vertical-align:middle;border-top:0.5pt solid rgb(0,0,253);border-bottom:0.5=
+pt solid rgb(0,0,253);padding:0px;font-family:Calibri,sans-serif">19:06</td=
+>
+  <td class=3D"gmail-xl71" align=3D"right" style=3D"padding:0px;color:black=
+;font-size:11pt;font-family:Calibri,sans-serif;vertical-align:bottom;border=
+:none">09:11</td>
+  <td style=3D"padding:0px;color:black;font-size:11pt;font-family:Calibri,s=
+ans-serif;vertical-align:bottom;border:none"></td>
+ </tr>
+ <tr height=3D"20" style=3D"height:15pt">
+  <td height=3D"20" class=3D"gmail-xl70" style=3D"height:15pt;border-top:no=
+ne;color:blue;font-size:9pt;vertical-align:middle;border-right:0.5pt solid =
+rgb(0,0,253);border-bottom:0.5pt solid rgb(0,0,253);border-left:0.5pt solid=
+ rgb(0,0,253);padding:0px;font-family:Calibri,sans-serif">03 Tu</td>
+  <td colspan=3D"2" class=3D"gmail-xl140" style=3D"border-right:0.5pt solid=
+ rgb(0,0,253);border-left:none;color:black;font-size:9pt;text-align:center;=
+vertical-align:middle;border-top:0.5pt solid rgb(0,0,253);border-bottom:0.5=
+pt solid rgb(0,0,253);padding:0px;font-family:Calibri,sans-serif">=C2=A0</t=
+d>
+  <td colspan=3D"3" class=3D"gmail-xl140" style=3D"border-right:0.5pt solid=
+ rgb(0,0,253);border-left:none;color:black;font-size:9pt;text-align:center;=
+vertical-align:middle;border-top:0.5pt solid rgb(0,0,253);border-bottom:0.5=
+pt solid rgb(0,0,253);padding:0px;font-family:Calibri,sans-serif">10:15</td=
+>
+  <td colspan=3D"2" class=3D"gmail-xl140" style=3D"border-right:0.5pt solid=
+ rgb(0,0,253);border-left:none;color:black;font-size:9pt;text-align:center;=
+vertical-align:middle;border-top:0.5pt solid rgb(0,0,253);border-bottom:0.5=
+pt solid rgb(0,0,253);padding:0px;font-family:Calibri,sans-serif">=C2=A0</t=
+d>
+  <td colspan=3D"2" class=3D"gmail-xl140" style=3D"border-right:0.5pt solid=
+ rgb(0,0,253);border-left:none;color:black;font-size:9pt;text-align:center;=
+vertical-align:middle;border-top:0.5pt solid rgb(0,0,253);border-bottom:0.5=
+pt solid rgb(0,0,253);padding:0px;font-family:Calibri,sans-serif">=C2=A0</t=
+d>
+  <td colspan=3D"2" class=3D"gmail-xl140" style=3D"border-right:0.5pt solid=
+ rgb(0,0,253);border-left:none;color:black;font-size:9pt;text-align:center;=
+vertical-align:middle;border-top:0.5pt solid rgb(0,0,253);border-bottom:0.5=
+pt solid rgb(0,0,253);padding:0px;font-family:Calibri,sans-serif">=C2=A0</t=
+d>
+  <td colspan=3D"2" class=3D"gmail-xl140" style=3D"border-right:0.5pt solid=
+ rgb(0,0,253);border-left:none;color:black;font-size:9pt;text-align:center;=
+vertical-align:middle;border-top:0.5pt solid rgb(0,0,253);border-bottom:0.5=
+pt solid rgb(0,0,253);padding:0px;font-family:Calibri,sans-serif">19:33</td=
+>
+  <td class=3D"gmail-xl71" align=3D"right" style=3D"padding:0px;color:black=
+;font-size:11pt;font-family:Calibri,sans-serif;vertical-align:bottom;border=
+:none">09:18</td>
+  <td style=3D"padding:0px;color:black;font-size:11pt;font-family:Calibri,s=
+ans-serif;vertical-align:bottom;border:none"></td>
+ </tr>
+ <tr height=3D"20" style=3D"height:15pt">
+  <td height=3D"20" class=3D"gmail-xl76" style=3D"height:15pt;border-top:no=
+ne;color:blue;font-size:9pt;vertical-align:middle;border-right:0.5pt solid =
+rgb(0,0,253);border-bottom:0.5pt solid rgb(0,0,253);border-left:0.5pt solid=
+ rgb(0,0,253);background:red;padding:0px;font-family:Calibri,sans-serif">04=
+ We</td>
+  <td colspan=3D"2" class=3D"gmail-xl125" style=3D"border-left:none;color:b=
+lue;font-size:9pt;text-align:center;vertical-align:middle;border-top:0.5pt =
+solid rgb(0,0,253);border-right:0.5pt solid rgb(0,0,253);border-bottom:0.5p=
+t solid rgb(0,0,253);background:red;padding:0px;font-family:Calibri,sans-se=
+rif">=C2=A0</td>
+  <td colspan=3D"3" class=3D"gmail-xl127" style=3D"color:black;font-size:9p=
+t;text-align:center;vertical-align:middle;border-top:0.5pt solid rgb(0,0,25=
+3);border-right:none;border-bottom:0.5pt solid rgb(0,0,253);border-left:non=
+e;background:red;padding:0px;font-family:Calibri,sans-serif">=C2=A0</td>
+  <td colspan=3D"2" class=3D"gmail-xl128" style=3D"color:red;font-size:9pt;=
+font-weight:700;text-align:right;vertical-align:middle;border-top:0.5pt sol=
+id rgb(0,0,253);border-right:none;border-bottom:0.5pt solid rgb(0,0,253);bo=
+rder-left:none;background:red;padding:0px;font-family:Calibri,sans-serif">=
+=C2=A0</td>
+  <td colspan=3D"2" class=3D"gmail-xl129" style=3D"color:windowtext;font-si=
+ze:9pt;text-align:center;vertical-align:middle;border-top:0.5pt solid rgb(0=
+,0,253);border-right:none;border-bottom:0.5pt solid rgb(0,0,253);border-lef=
+t:none;background:red;padding:0px;font-family:Calibri,sans-serif">=C2=A0</t=
+d>
+  <td colspan=3D"2" class=3D"gmail-xl127" style=3D"color:black;font-size:9p=
+t;text-align:center;vertical-align:middle;border-top:0.5pt solid rgb(0,0,25=
+3);border-right:none;border-bottom:0.5pt solid rgb(0,0,253);border-left:non=
+e;background:red;padding:0px;font-family:Calibri,sans-serif">=C2=A0</td>
+  <td colspan=3D"2" class=3D"gmail-xl127" style=3D"border-right:0.5pt solid=
+ rgb(0,0,253);color:black;font-size:9pt;text-align:center;vertical-align:mi=
+ddle;border-top:0.5pt solid rgb(0,0,253);border-bottom:0.5pt solid rgb(0,0,=
+253);border-left:none;background:red;padding:0px;font-family:Calibri,sans-s=
+erif">=C2=A0</td>
+  <td class=3D"gmail-xl71" align=3D"right" style=3D"padding:0px;color:black=
+;font-size:11pt;font-family:Calibri,sans-serif;vertical-align:bottom;border=
+:none">00:00</td>
+  <td class=3D"gmail-xl77" style=3D"background:red;padding:0px;color:black;=
+font-size:11pt;font-family:Calibri,sans-serif;vertical-align:bottom;border:=
+none">=C2=A0</td>
+ </tr>
+ <tr height=3D"20" style=3D"height:15pt">
+  <td height=3D"20" class=3D"gmail-xl70" style=3D"height:15pt;border-top:no=
+ne;color:blue;font-size:9pt;vertical-align:middle;border-right:0.5pt solid =
+rgb(0,0,253);border-bottom:0.5pt solid rgb(0,0,253);border-left:0.5pt solid=
+ rgb(0,0,253);padding:0px;font-family:Calibri,sans-serif">05 Th</td>
+  <td colspan=3D"2" class=3D"gmail-xl140" style=3D"border-right:0.5pt solid=
+ rgb(0,0,253);border-left:none;color:black;font-size:9pt;text-align:center;=
+vertical-align:middle;border-top:0.5pt solid rgb(0,0,253);border-bottom:0.5=
+pt solid rgb(0,0,253);padding:0px;font-family:Calibri,sans-serif">=C2=A0</t=
+d>
+  <td colspan=3D"3" class=3D"gmail-xl140" style=3D"border-right:0.5pt solid=
+ rgb(0,0,253);border-left:none;color:black;font-size:9pt;text-align:center;=
+vertical-align:middle;border-top:0.5pt solid rgb(0,0,253);border-bottom:0.5=
+pt solid rgb(0,0,253);padding:0px;font-family:Calibri,sans-serif">09:44</td=
+>
+  <td colspan=3D"2" class=3D"gmail-xl140" style=3D"border-right:0.5pt solid=
+ rgb(0,0,253);border-left:none;color:black;font-size:9pt;text-align:center;=
+vertical-align:middle;border-top:0.5pt solid rgb(0,0,253);border-bottom:0.5=
+pt solid rgb(0,0,253);padding:0px;font-family:Calibri,sans-serif">=C2=A0</t=
+d>
+  <td colspan=3D"2" class=3D"gmail-xl140" style=3D"border-right:0.5pt solid=
+ rgb(0,0,253);border-left:none;color:black;font-size:9pt;text-align:center;=
+vertical-align:middle;border-top:0.5pt solid rgb(0,0,253);border-bottom:0.5=
+pt solid rgb(0,0,253);padding:0px;font-family:Calibri,sans-serif">=C2=A0</t=
+d>
+  <td colspan=3D"2" class=3D"gmail-xl140" style=3D"border-right:0.5pt solid=
+ rgb(0,0,253);border-left:none;color:black;font-size:9pt;text-align:center;=
+vertical-align:middle;border-top:0.5pt solid rgb(0,0,253);border-bottom:0.5=
+pt solid rgb(0,0,253);padding:0px;font-family:Calibri,sans-serif">=C2=A0</t=
+d>
+  <td colspan=3D"2" class=3D"gmail-xl140" style=3D"border-right:0.5pt solid=
+ rgb(0,0,253);border-left:none;color:black;font-size:9pt;text-align:center;=
+vertical-align:middle;border-top:0.5pt solid rgb(0,0,253);border-bottom:0.5=
+pt solid rgb(0,0,253);padding:0px;font-family:Calibri,sans-serif">19:19</td=
+>
+  <td class=3D"gmail-xl71" align=3D"right" style=3D"padding:0px;color:black=
+;font-size:11pt;font-family:Calibri,sans-serif;vertical-align:bottom;border=
+:none">09:35</td>
+  <td style=3D"padding:0px;color:black;font-size:11pt;font-family:Calibri,s=
+ans-serif;vertical-align:bottom;border:none"></td>
+ </tr>
+ <tr height=3D"20" style=3D"height:15pt">
+  <td height=3D"20" class=3D"gmail-xl86" style=3D"height:15pt;border-top:no=
+ne;color:white;font-size:9pt;vertical-align:middle;border-right:0.5pt solid=
+ rgb(0,0,253);border-bottom:0.5pt solid rgb(0,0,253);border-left:0.5pt soli=
+d rgb(0,0,253);background:rgb(0,176,240);padding:0px;font-family:Calibri,sa=
+ns-serif">06 Fr</td>
+  <td colspan=3D"2" class=3D"gmail-xl146" style=3D"border-right:0.5pt solid=
+ rgb(0,0,253);border-left:none;color:white;font-size:9pt;text-align:center;=
+vertical-align:middle;border-top:0.5pt solid rgb(0,0,253);border-bottom:0.5=
+pt solid rgb(0,0,253);background:rgb(0,176,240);padding:0px;font-family:Cal=
+ibri,sans-serif">=C2=A0</td>
+  <td colspan=3D"3" class=3D"gmail-xl146" style=3D"border-right:0.5pt solid=
+ rgb(0,0,253);border-left:none;color:white;font-size:9pt;text-align:center;=
+vertical-align:middle;border-top:0.5pt solid rgb(0,0,253);border-bottom:0.5=
+pt solid rgb(0,0,253);background:rgb(0,176,240);padding:0px;font-family:Cal=
+ibri,sans-serif">10:20</td>
+  <td colspan=3D"2" class=3D"gmail-xl146" style=3D"border-right:0.5pt solid=
+ rgb(0,0,253);border-left:none;color:white;font-size:9pt;text-align:center;=
+vertical-align:middle;border-top:0.5pt solid rgb(0,0,253);border-bottom:0.5=
+pt solid rgb(0,0,253);background:rgb(0,176,240);padding:0px;font-family:Cal=
+ibri,sans-serif">=C2=A0</td>
+  <td colspan=3D"2" class=3D"gmail-xl146" style=3D"border-right:0.5pt solid=
+ rgb(0,0,253);border-left:none;color:white;font-size:9pt;text-align:center;=
+vertical-align:middle;border-top:0.5pt solid rgb(0,0,253);border-bottom:0.5=
+pt solid rgb(0,0,253);background:rgb(0,176,240);padding:0px;font-family:Cal=
+ibri,sans-serif">=C2=A0</td>
+  <td colspan=3D"2" class=3D"gmail-xl146" style=3D"border-right:0.5pt solid=
+ rgb(0,0,253);border-left:none;color:white;font-size:9pt;text-align:center;=
+vertical-align:middle;border-top:0.5pt solid rgb(0,0,253);border-bottom:0.5=
+pt solid rgb(0,0,253);background:rgb(0,176,240);padding:0px;font-family:Cal=
+ibri,sans-serif">=C2=A0</td>
+  <td colspan=3D"2" class=3D"gmail-xl146" style=3D"border-right:0.5pt solid=
+ rgb(0,0,253);border-left:none;color:white;font-size:9pt;text-align:center;=
+vertical-align:middle;border-top:0.5pt solid rgb(0,0,253);border-bottom:0.5=
+pt solid rgb(0,0,253);background:rgb(0,176,240);padding:0px;font-family:Cal=
+ibri,sans-serif">19:51</td>
+  <td class=3D"gmail-xl87" align=3D"right" style=3D"color:white;background:=
+rgb(0,176,240);padding:0px;font-size:11pt;font-family:Calibri,sans-serif;ve=
+rtical-align:bottom;border:none">09:31</td>
+  <td class=3D"gmail-xl88" style=3D"color:white;background:rgb(0,176,240);p=
+adding:0px;font-size:11pt;font-family:Calibri,sans-serif;vertical-align:bot=
+tom;border:none">=C2=A0</td>
+ </tr>
+ <tr height=3D"20" style=3D"height:15pt">
+  <td height=3D"20" class=3D"gmail-xl78" style=3D"height:15pt;border-top:no=
+ne;color:red;font-size:9pt;vertical-align:middle;border-right:0.5pt solid r=
+gb(0,0,253);border-bottom:0.5pt solid rgb(0,0,253);border-left:0.5pt solid =
+rgb(0,0,253);background:red;padding:0px;font-family:Calibri,sans-serif">07 =
+Sa</td>
+  <td colspan=3D"2" class=3D"gmail-xl125" style=3D"border-left:none;color:b=
+lue;font-size:9pt;text-align:center;vertical-align:middle;border-top:0.5pt =
+solid rgb(0,0,253);border-right:0.5pt solid rgb(0,0,253);border-bottom:0.5p=
+t solid rgb(0,0,253);background:red;padding:0px;font-family:Calibri,sans-se=
+rif">=C2=A0</td>
+  <td colspan=3D"3" class=3D"gmail-xl127" style=3D"color:black;font-size:9p=
+t;text-align:center;vertical-align:middle;border-top:0.5pt solid rgb(0,0,25=
+3);border-right:none;border-bottom:0.5pt solid rgb(0,0,253);border-left:non=
+e;background:red;padding:0px;font-family:Calibri,sans-serif">=C2=A0</td>
+  <td colspan=3D"2" class=3D"gmail-xl128" style=3D"color:red;font-size:9pt;=
+font-weight:700;text-align:right;vertical-align:middle;border-top:0.5pt sol=
+id rgb(0,0,253);border-right:none;border-bottom:0.5pt solid rgb(0,0,253);bo=
+rder-left:none;background:red;padding:0px;font-family:Calibri,sans-serif">=
+=C2=A0</td>
+  <td colspan=3D"2" class=3D"gmail-xl129" style=3D"color:windowtext;font-si=
+ze:9pt;text-align:center;vertical-align:middle;border-top:0.5pt solid rgb(0=
+,0,253);border-right:none;border-bottom:0.5pt solid rgb(0,0,253);border-lef=
+t:none;background:red;padding:0px;font-family:Calibri,sans-serif">=C2=A0</t=
+d>
+  <td colspan=3D"2" class=3D"gmail-xl127" style=3D"color:black;font-size:9p=
+t;text-align:center;vertical-align:middle;border-top:0.5pt solid rgb(0,0,25=
+3);border-right:none;border-bottom:0.5pt solid rgb(0,0,253);border-left:non=
+e;background:red;padding:0px;font-family:Calibri,sans-serif">=C2=A0</td>
+  <td colspan=3D"2" class=3D"gmail-xl127" style=3D"border-right:0.5pt solid=
+ rgb(0,0,253);color:black;font-size:9pt;text-align:center;vertical-align:mi=
+ddle;border-top:0.5pt solid rgb(0,0,253);border-bottom:0.5pt solid rgb(0,0,=
+253);border-left:none;background:red;padding:0px;font-family:Calibri,sans-s=
+erif">=C2=A0</td>
+  <td class=3D"gmail-xl71" align=3D"right" style=3D"padding:0px;color:black=
+;font-size:11pt;font-family:Calibri,sans-serif;vertical-align:bottom;border=
+:none">00:00</td>
+  <td class=3D"gmail-xl77" style=3D"background:red;padding:0px;color:black;=
+font-size:11pt;font-family:Calibri,sans-serif;vertical-align:bottom;border:=
+none">=C2=A0</td>
+ </tr>
+ <tr height=3D"20" style=3D"height:15pt">
+  <td height=3D"20" class=3D"gmail-xl72" style=3D"height:15pt;border-top:no=
+ne;color:red;font-size:9pt;vertical-align:middle;border-right:0.5pt solid r=
+gb(0,0,253);border-bottom:0.5pt solid rgb(0,0,253);border-left:0.5pt solid =
+rgb(0,0,253);background:yellow;padding:0px;font-family:Calibri,sans-serif">=
+08 Su</td>
+  <td colspan=3D"2" class=3D"gmail-xl115" style=3D"border-left:none;color:b=
+lue;font-size:9pt;text-align:center;vertical-align:middle;border-top:0.5pt =
+solid rgb(0,0,253);border-right:0.5pt solid rgb(0,0,253);border-bottom:0.5p=
+t solid rgb(0,0,253);background:yellow;padding:0px;font-family:Calibri,sans=
+-serif">=C2=A0</td>
+  <td colspan=3D"3" class=3D"gmail-xl117" style=3D"color:black;font-size:9p=
+t;text-align:center;vertical-align:middle;border-top:0.5pt solid rgb(0,0,25=
+3);border-right:none;border-bottom:0.5pt solid rgb(0,0,253);border-left:non=
+e;background:yellow;padding:0px;font-family:Calibri,sans-serif">=C2=A0</td>
+  <td colspan=3D"2" class=3D"gmail-xl118" style=3D"color:red;font-size:9pt;=
+font-weight:700;text-align:right;vertical-align:middle;border-top:0.5pt sol=
+id rgb(0,0,253);border-right:none;border-bottom:0.5pt solid rgb(0,0,253);bo=
+rder-left:none;background:yellow;padding:0px;font-family:Calibri,sans-serif=
+">=C2=A0</td>
+  <td colspan=3D"2" class=3D"gmail-xl119" style=3D"color:windowtext;font-si=
+ze:9pt;text-align:center;vertical-align:middle;border-top:0.5pt solid rgb(0=
+,0,253);border-right:none;border-bottom:0.5pt solid rgb(0,0,253);border-lef=
+t:none;background:yellow;padding:0px;font-family:Calibri,sans-serif">=C2=A0=
+</td>
+  <td colspan=3D"2" class=3D"gmail-xl117" style=3D"color:black;font-size:9p=
+t;text-align:center;vertical-align:middle;border-top:0.5pt solid rgb(0,0,25=
+3);border-right:none;border-bottom:0.5pt solid rgb(0,0,253);border-left:non=
+e;background:yellow;padding:0px;font-family:Calibri,sans-serif">=C2=A0</td>
+  <td colspan=3D"2" class=3D"gmail-xl117" style=3D"border-right:0.5pt solid=
+ rgb(0,0,253);color:black;font-size:9pt;text-align:center;vertical-align:mi=
+ddle;border-top:0.5pt solid rgb(0,0,253);border-bottom:0.5pt solid rgb(0,0,=
+253);border-left:none;background:yellow;padding:0px;font-family:Calibri,san=
+s-serif">=C2=A0</td>
+  <td class=3D"gmail-xl71" align=3D"right" style=3D"padding:0px;color:black=
+;font-size:11pt;font-family:Calibri,sans-serif;vertical-align:bottom;border=
+:none">00:00</td>
+  <td class=3D"gmail-xl73" style=3D"background:yellow;padding:0px;color:bla=
+ck;font-size:11pt;font-family:Calibri,sans-serif;vertical-align:bottom;bord=
+er:none">=C2=A0</td>
+ </tr>
+ <tr height=3D"20" style=3D"height:15pt">
+  <td height=3D"20" class=3D"gmail-xl70" style=3D"height:15pt;border-top:no=
+ne;color:blue;font-size:9pt;vertical-align:middle;border-right:0.5pt solid =
+rgb(0,0,253);border-bottom:0.5pt solid rgb(0,0,253);border-left:0.5pt solid=
+ rgb(0,0,253);padding:0px;font-family:Calibri,sans-serif">09 Mo</td>
+  <td colspan=3D"2" class=3D"gmail-xl140" style=3D"border-right:0.5pt solid=
+ rgb(0,0,253);border-left:none;color:black;font-size:9pt;text-align:center;=
+vertical-align:middle;border-top:0.5pt solid rgb(0,0,253);border-bottom:0.5=
+pt solid rgb(0,0,253);padding:0px;font-family:Calibri,sans-serif">=C2=A0</t=
+d>
+  <td colspan=3D"3" class=3D"gmail-xl140" style=3D"border-right:0.5pt solid=
+ rgb(0,0,253);border-left:none;color:black;font-size:9pt;text-align:center;=
+vertical-align:middle;border-top:0.5pt solid rgb(0,0,253);border-bottom:0.5=
+pt solid rgb(0,0,253);padding:0px;font-family:Calibri,sans-serif">09:57</td=
+>
+  <td colspan=3D"2" class=3D"gmail-xl140" style=3D"border-right:0.5pt solid=
+ rgb(0,0,253);border-left:none;color:black;font-size:9pt;text-align:center;=
+vertical-align:middle;border-top:0.5pt solid rgb(0,0,253);border-bottom:0.5=
+pt solid rgb(0,0,253);padding:0px;font-family:Calibri,sans-serif">=C2=A0</t=
+d>
+  <td colspan=3D"2" class=3D"gmail-xl140" style=3D"border-right:0.5pt solid=
+ rgb(0,0,253);border-left:none;color:black;font-size:9pt;text-align:center;=
+vertical-align:middle;border-top:0.5pt solid rgb(0,0,253);border-bottom:0.5=
+pt solid rgb(0,0,253);padding:0px;font-family:Calibri,sans-serif">=C2=A0</t=
+d>
+  <td colspan=3D"2" class=3D"gmail-xl140" style=3D"border-right:0.5pt solid=
+ rgb(0,0,253);border-left:none;color:black;font-size:9pt;text-align:center;=
+vertical-align:middle;border-top:0.5pt solid rgb(0,0,253);border-bottom:0.5=
+pt solid rgb(0,0,253);padding:0px;font-family:Calibri,sans-serif">=C2=A0</t=
+d>
+  <td colspan=3D"2" class=3D"gmail-xl140" style=3D"border-right:0.5pt solid=
+ rgb(0,0,253);border-left:none;color:black;font-size:9pt;text-align:center;=
+vertical-align:middle;border-top:0.5pt solid rgb(0,0,253);border-bottom:0.5=
+pt solid rgb(0,0,253);padding:0px;font-family:Calibri,sans-serif">19:17</td=
+>
+  <td class=3D"gmail-xl71" align=3D"right" style=3D"padding:0px;color:black=
+;font-size:11pt;font-family:Calibri,sans-serif;vertical-align:bottom;border=
+:none">09:20</td>
+  <td style=3D"padding:0px;color:black;font-size:11pt;font-family:Calibri,s=
+ans-serif;vertical-align:bottom;border:none"></td>
+ </tr>
+ <tr height=3D"20" style=3D"height:15pt">
+  <td height=3D"20" class=3D"gmail-xl70" style=3D"height:15pt;border-top:no=
+ne;color:blue;font-size:9pt;vertical-align:middle;border-right:0.5pt solid =
+rgb(0,0,253);border-bottom:0.5pt solid rgb(0,0,253);border-left:0.5pt solid=
+ rgb(0,0,253);padding:0px;font-family:Calibri,sans-serif">10 Tu</td>
+  <td colspan=3D"2" class=3D"gmail-xl140" style=3D"border-right:0.5pt solid=
+ rgb(0,0,253);border-left:none;color:black;font-size:9pt;text-align:center;=
+vertical-align:middle;border-top:0.5pt solid rgb(0,0,253);border-bottom:0.5=
+pt solid rgb(0,0,253);padding:0px;font-family:Calibri,sans-serif">=C2=A0</t=
+d>
+  <td colspan=3D"3" class=3D"gmail-xl140" style=3D"border-right:0.5pt solid=
+ rgb(0,0,253);border-left:none;color:black;font-size:9pt;text-align:center;=
+vertical-align:middle;border-top:0.5pt solid rgb(0,0,253);border-bottom:0.5=
+pt solid rgb(0,0,253);padding:0px;font-family:Calibri,sans-serif">09:39</td=
+>
+  <td colspan=3D"2" class=3D"gmail-xl140" style=3D"border-right:0.5pt solid=
+ rgb(0,0,253);border-left:none;color:black;font-size:9pt;text-align:center;=
+vertical-align:middle;border-top:0.5pt solid rgb(0,0,253);border-bottom:0.5=
+pt solid rgb(0,0,253);padding:0px;font-family:Calibri,sans-serif">=C2=A0</t=
+d>
+  <td colspan=3D"2" class=3D"gmail-xl140" style=3D"border-right:0.5pt solid=
+ rgb(0,0,253);border-left:none;color:black;font-size:9pt;text-align:center;=
+vertical-align:middle;border-top:0.5pt solid rgb(0,0,253);border-bottom:0.5=
+pt solid rgb(0,0,253);padding:0px;font-family:Calibri,sans-serif">=C2=A0</t=
+d>
+  <td colspan=3D"2" class=3D"gmail-xl140" style=3D"border-right:0.5pt solid=
+ rgb(0,0,253);border-left:none;color:black;font-size:9pt;text-align:center;=
+vertical-align:middle;border-top:0.5pt solid rgb(0,0,253);border-bottom:0.5=
+pt solid rgb(0,0,253);padding:0px;font-family:Calibri,sans-serif">=C2=A0</t=
+d>
+  <td colspan=3D"2" class=3D"gmail-xl140" style=3D"border-right:0.5pt solid=
+ rgb(0,0,253);border-left:none;color:black;font-size:9pt;text-align:center;=
+vertical-align:middle;border-top:0.5pt solid rgb(0,0,253);border-bottom:0.5=
+pt solid rgb(0,0,253);padding:0px;font-family:Calibri,sans-serif">21:37</td=
+>
+  <td class=3D"gmail-xl71" align=3D"right" style=3D"padding:0px;color:black=
+;font-size:11pt;font-family:Calibri,sans-serif;vertical-align:bottom;border=
+:none">11:58</td>
+  <td style=3D"padding:0px;color:black;font-size:11pt;font-family:Calibri,s=
+ans-serif;vertical-align:bottom;border:none"></td>
+ </tr>
+ <tr height=3D"20" style=3D"height:15pt">
+  <td height=3D"20" class=3D"gmail-xl89" style=3D"height:15pt;border-top:no=
+ne;color:white;font-size:9pt;vertical-align:middle;border-right:0.5pt solid=
+ rgb(0,0,253);border-bottom:0.5pt solid rgb(0,0,253);border-left:0.5pt soli=
+d rgb(0,0,253);background-image:initial;background-position:initial;backgro=
+und-size:initial;background-repeat:initial;background-origin:initial;backgr=
+ound-clip:initial;padding:0px;font-family:Calibri,sans-serif">11 We</td>
+  <td colspan=3D"2" class=3D"gmail-xl149" style=3D"border-right:0.5pt solid=
+ rgb(0,0,253);border-left:none;color:white;font-size:9pt;text-align:center;=
+vertical-align:middle;border-top:0.5pt solid rgb(0,0,253);border-bottom:0.5=
+pt solid rgb(0,0,253);background-image:initial;background-position:initial;=
+background-size:initial;background-repeat:initial;background-origin:initial=
+;background-clip:initial;padding:0px;font-family:Calibri,sans-serif">=C2=A0=
+</td>
+  <td colspan=3D"3" class=3D"gmail-xl149" style=3D"border-right:0.5pt solid=
+ rgb(0,0,253);border-left:none;color:white;font-size:9pt;text-align:center;=
+vertical-align:middle;border-top:0.5pt solid rgb(0,0,253);border-bottom:0.5=
+pt solid rgb(0,0,253);background-image:initial;background-position:initial;=
+background-size:initial;background-repeat:initial;background-origin:initial=
+;background-clip:initial;padding:0px;font-family:Calibri,sans-serif">10:24<=
+/td>
+  <td colspan=3D"2" class=3D"gmail-xl149" style=3D"border-right:0.5pt solid=
+ rgb(0,0,253);border-left:none;color:white;font-size:9pt;text-align:center;=
+vertical-align:middle;border-top:0.5pt solid rgb(0,0,253);border-bottom:0.5=
+pt solid rgb(0,0,253);background-image:initial;background-position:initial;=
+background-size:initial;background-repeat:initial;background-origin:initial=
+;background-clip:initial;padding:0px;font-family:Calibri,sans-serif">=C2=A0=
+</td>
+  <td colspan=3D"2" class=3D"gmail-xl149" style=3D"border-right:0.5pt solid=
+ rgb(0,0,253);border-left:none;color:white;font-size:9pt;text-align:center;=
+vertical-align:middle;border-top:0.5pt solid rgb(0,0,253);border-bottom:0.5=
+pt solid rgb(0,0,253);background-image:initial;background-position:initial;=
+background-size:initial;background-repeat:initial;background-origin:initial=
+;background-clip:initial;padding:0px;font-family:Calibri,sans-serif">=C2=A0=
+</td>
+  <td colspan=3D"2" class=3D"gmail-xl149" style=3D"border-right:0.5pt solid=
+ rgb(0,0,253);border-left:none;color:white;font-size:9pt;text-align:center;=
+vertical-align:middle;border-top:0.5pt solid rgb(0,0,253);border-bottom:0.5=
+pt solid rgb(0,0,253);background-image:initial;background-position:initial;=
+background-size:initial;background-repeat:initial;background-origin:initial=
+;background-clip:initial;padding:0px;font-family:Calibri,sans-serif">=C2=A0=
+</td>
+  <td colspan=3D"2" class=3D"gmail-xl149" style=3D"border-right:0.5pt solid=
+ rgb(0,0,253);border-left:none;color:white;font-size:9pt;text-align:center;=
+vertical-align:middle;border-top:0.5pt solid rgb(0,0,253);border-bottom:0.5=
+pt solid rgb(0,0,253);background-image:initial;background-position:initial;=
+background-size:initial;background-repeat:initial;background-origin:initial=
+;background-clip:initial;padding:0px;font-family:Calibri,sans-serif">19:09<=
+/td>
+  <td class=3D"gmail-xl90" align=3D"right" style=3D"color:white;background-=
+image:initial;background-position:initial;background-size:initial;backgroun=
+d-repeat:initial;background-origin:initial;background-clip:initial;padding:=
+0px;font-size:11pt;font-family:Calibri,sans-serif;vertical-align:bottom;bor=
+der:none">08:45</td>
+  <td class=3D"gmail-xl91" style=3D"color:white;background-image:initial;ba=
+ckground-position:initial;background-size:initial;background-repeat:initial=
+;background-origin:initial;background-clip:initial;padding:0px;font-size:11=
+pt;font-family:Calibri,sans-serif;vertical-align:bottom;border:none">=C2=A0=
+</td>
+ </tr>
+ <tr height=3D"20" style=3D"height:15pt">
+  <td height=3D"20" class=3D"gmail-xl70" style=3D"height:15pt;border-top:no=
+ne;color:blue;font-size:9pt;vertical-align:middle;border-right:0.5pt solid =
+rgb(0,0,253);border-bottom:0.5pt solid rgb(0,0,253);border-left:0.5pt solid=
+ rgb(0,0,253);padding:0px;font-family:Calibri,sans-serif">12 Th</td>
+  <td colspan=3D"2" class=3D"gmail-xl140" style=3D"border-right:0.5pt solid=
+ rgb(0,0,253);border-left:none;color:black;font-size:9pt;text-align:center;=
+vertical-align:middle;border-top:0.5pt solid rgb(0,0,253);border-bottom:0.5=
+pt solid rgb(0,0,253);padding:0px;font-family:Calibri,sans-serif">=C2=A0</t=
+d>
+  <td colspan=3D"3" class=3D"gmail-xl140" style=3D"border-right:0.5pt solid=
+ rgb(0,0,253);border-left:none;color:black;font-size:9pt;text-align:center;=
+vertical-align:middle;border-top:0.5pt solid rgb(0,0,253);border-bottom:0.5=
+pt solid rgb(0,0,253);padding:0px;font-family:Calibri,sans-serif">10:09</td=
+>
+  <td colspan=3D"2" class=3D"gmail-xl140" style=3D"border-right:0.5pt solid=
+ rgb(0,0,253);border-left:none;color:black;font-size:9pt;text-align:center;=
+vertical-align:middle;border-top:0.5pt solid rgb(0,0,253);border-bottom:0.5=
+pt solid rgb(0,0,253);padding:0px;font-family:Calibri,sans-serif">=C2=A0</t=
+d>
+  <td colspan=3D"2" class=3D"gmail-xl140" style=3D"border-right:0.5pt solid=
+ rgb(0,0,253);border-left:none;color:black;font-size:9pt;text-align:center;=
+vertical-align:middle;border-top:0.5pt solid rgb(0,0,253);border-bottom:0.5=
+pt solid rgb(0,0,253);padding:0px;font-family:Calibri,sans-serif">=C2=A0</t=
+d>
+  <td colspan=3D"2" class=3D"gmail-xl140" style=3D"border-right:0.5pt solid=
+ rgb(0,0,253);border-left:none;color:black;font-size:9pt;text-align:center;=
+vertical-align:middle;border-top:0.5pt solid rgb(0,0,253);border-bottom:0.5=
+pt solid rgb(0,0,253);padding:0px;font-family:Calibri,sans-serif">=C2=A0</t=
+d>
+  <td colspan=3D"2" class=3D"gmail-xl140" style=3D"border-right:0.5pt solid=
+ rgb(0,0,253);border-left:none;color:black;font-size:9pt;text-align:center;=
+vertical-align:middle;border-top:0.5pt solid rgb(0,0,253);border-bottom:0.5=
+pt solid rgb(0,0,253);padding:0px;font-family:Calibri,sans-serif">19:10</td=
+>
+  <td class=3D"gmail-xl71" align=3D"right" style=3D"padding:0px;color:black=
+;font-size:11pt;font-family:Calibri,sans-serif;vertical-align:bottom;border=
+:none">09:01</td>
+  <td style=3D"padding:0px;color:black;font-size:11pt;font-family:Calibri,s=
+ans-serif;vertical-align:bottom;border:none"></td>
+ </tr>
+ <tr height=3D"20" style=3D"height:15pt">
+  <td height=3D"20" class=3D"gmail-xl83" style=3D"height:15pt;border-top:no=
+ne;color:blue;font-size:9pt;vertical-align:middle;border-right:0.5pt solid =
+rgb(0,0,253);border-bottom:0.5pt solid rgb(0,0,253);border-left:0.5pt solid=
+ rgb(0,0,253);background:rgb(0,176,240);padding:0px;font-family:Calibri,san=
+s-serif">13 Fr</td>
+  <td colspan=3D"2" class=3D"gmail-xl143" style=3D"border-right:0.5pt solid=
+ rgb(0,0,253);border-left:none;color:black;font-size:9pt;text-align:center;=
+vertical-align:middle;border-top:0.5pt solid rgb(0,0,253);border-bottom:0.5=
+pt solid rgb(0,0,253);background:rgb(0,176,240);padding:0px;font-family:Cal=
+ibri,sans-serif">=C2=A0</td>
+  <td colspan=3D"3" class=3D"gmail-xl143" style=3D"border-right:0.5pt solid=
+ rgb(0,0,253);border-left:none;color:black;font-size:9pt;text-align:center;=
+vertical-align:middle;border-top:0.5pt solid rgb(0,0,253);border-bottom:0.5=
+pt solid rgb(0,0,253);background:rgb(0,176,240);padding:0px;font-family:Cal=
+ibri,sans-serif">10:26</td>
+  <td colspan=3D"2" class=3D"gmail-xl143" style=3D"border-right:0.5pt solid=
+ rgb(0,0,253);border-left:none;color:black;font-size:9pt;text-align:center;=
+vertical-align:middle;border-top:0.5pt solid rgb(0,0,253);border-bottom:0.5=
+pt solid rgb(0,0,253);background:rgb(0,176,240);padding:0px;font-family:Cal=
+ibri,sans-serif">=C2=A0</td>
+  <td colspan=3D"2" class=3D"gmail-xl143" style=3D"border-right:0.5pt solid=
+ rgb(0,0,253);border-left:none;color:black;font-size:9pt;text-align:center;=
+vertical-align:middle;border-top:0.5pt solid rgb(0,0,253);border-bottom:0.5=
+pt solid rgb(0,0,253);background:rgb(0,176,240);padding:0px;font-family:Cal=
+ibri,sans-serif">=C2=A0</td>
+  <td colspan=3D"2" class=3D"gmail-xl143" style=3D"border-right:0.5pt solid=
+ rgb(0,0,253);border-left:none;color:black;font-size:9pt;text-align:center;=
+vertical-align:middle;border-top:0.5pt solid rgb(0,0,253);border-bottom:0.5=
+pt solid rgb(0,0,253);background:rgb(0,176,240);padding:0px;font-family:Cal=
+ibri,sans-serif">=C2=A0</td>
+  <td colspan=3D"2" class=3D"gmail-xl143" style=3D"border-right:0.5pt solid=
+ rgb(0,0,253);border-left:none;color:black;font-size:9pt;text-align:center;=
+vertical-align:middle;border-top:0.5pt solid rgb(0,0,253);border-bottom:0.5=
+pt solid rgb(0,0,253);background:rgb(0,176,240);padding:0px;font-family:Cal=
+ibri,sans-serif">20:00</td>
+  <td class=3D"gmail-xl84" align=3D"right" style=3D"background:rgb(0,176,24=
+0);padding:0px;color:black;font-size:11pt;font-family:Calibri,sans-serif;ve=
+rtical-align:bottom;border:none">09:34</td>
+  <td class=3D"gmail-xl85" style=3D"background:rgb(0,176,240);padding:0px;c=
+olor:black;font-size:11pt;font-family:Calibri,sans-serif;vertical-align:bot=
+tom;border:none">=C2=A0</td>
+ </tr>
+ <tr height=3D"20" style=3D"height:15pt">
+  <td height=3D"20" class=3D"gmail-xl78" style=3D"height:15pt;border-top:no=
+ne;color:red;font-size:9pt;vertical-align:middle;border-right:0.5pt solid r=
+gb(0,0,253);border-bottom:0.5pt solid rgb(0,0,253);border-left:0.5pt solid =
+rgb(0,0,253);background:red;padding:0px;font-family:Calibri,sans-serif">14 =
+Sa</td>
+  <td colspan=3D"2" class=3D"gmail-xl125" style=3D"border-left:none;color:b=
+lue;font-size:9pt;text-align:center;vertical-align:middle;border-top:0.5pt =
+solid rgb(0,0,253);border-right:0.5pt solid rgb(0,0,253);border-bottom:0.5p=
+t solid rgb(0,0,253);background:red;padding:0px;font-family:Calibri,sans-se=
+rif">=C2=A0</td>
+  <td colspan=3D"3" class=3D"gmail-xl127" style=3D"color:black;font-size:9p=
+t;text-align:center;vertical-align:middle;border-top:0.5pt solid rgb(0,0,25=
+3);border-right:none;border-bottom:0.5pt solid rgb(0,0,253);border-left:non=
+e;background:red;padding:0px;font-family:Calibri,sans-serif">=C2=A0</td>
+  <td colspan=3D"2" class=3D"gmail-xl128" style=3D"color:red;font-size:9pt;=
+font-weight:700;text-align:right;vertical-align:middle;border-top:0.5pt sol=
+id rgb(0,0,253);border-right:none;border-bottom:0.5pt solid rgb(0,0,253);bo=
+rder-left:none;background:red;padding:0px;font-family:Calibri,sans-serif">=
+=C2=A0</td>
+  <td colspan=3D"2" class=3D"gmail-xl129" style=3D"color:windowtext;font-si=
+ze:9pt;text-align:center;vertical-align:middle;border-top:0.5pt solid rgb(0=
+,0,253);border-right:none;border-bottom:0.5pt solid rgb(0,0,253);border-lef=
+t:none;background:red;padding:0px;font-family:Calibri,sans-serif">=C2=A0</t=
+d>
+  <td colspan=3D"2" class=3D"gmail-xl127" style=3D"color:black;font-size:9p=
+t;text-align:center;vertical-align:middle;border-top:0.5pt solid rgb(0,0,25=
+3);border-right:none;border-bottom:0.5pt solid rgb(0,0,253);border-left:non=
+e;background:red;padding:0px;font-family:Calibri,sans-serif">=C2=A0</td>
+  <td colspan=3D"2" class=3D"gmail-xl127" style=3D"border-right:0.5pt solid=
+ rgb(0,0,253);color:black;font-size:9pt;text-align:center;vertical-align:mi=
+ddle;border-top:0.5pt solid rgb(0,0,253);border-bottom:0.5pt solid rgb(0,0,=
+253);border-left:none;background:red;padding:0px;font-family:Calibri,sans-s=
+erif">=C2=A0</td>
+  <td class=3D"gmail-xl71" align=3D"right" style=3D"padding:0px;color:black=
+;font-size:11pt;font-family:Calibri,sans-serif;vertical-align:bottom;border=
+:none">00:00</td>
+  <td class=3D"gmail-xl77" style=3D"background:red;padding:0px;color:black;=
+font-size:11pt;font-family:Calibri,sans-serif;vertical-align:bottom;border:=
+none">=C2=A0</td>
+ </tr>
+ <tr height=3D"20" style=3D"height:15pt">
+  <td height=3D"20" class=3D"gmail-xl72" style=3D"height:15pt;border-top:no=
+ne;color:red;font-size:9pt;vertical-align:middle;border-right:0.5pt solid r=
+gb(0,0,253);border-bottom:0.5pt solid rgb(0,0,253);border-left:0.5pt solid =
+rgb(0,0,253);background:yellow;padding:0px;font-family:Calibri,sans-serif">=
+15 Su</td>
+  <td colspan=3D"2" class=3D"gmail-xl115" style=3D"border-left:none;color:b=
+lue;font-size:9pt;text-align:center;vertical-align:middle;border-top:0.5pt =
+solid rgb(0,0,253);border-right:0.5pt solid rgb(0,0,253);border-bottom:0.5p=
+t solid rgb(0,0,253);background:yellow;padding:0px;font-family:Calibri,sans=
+-serif">=C2=A0</td>
+  <td colspan=3D"3" class=3D"gmail-xl117" style=3D"color:black;font-size:9p=
+t;text-align:center;vertical-align:middle;border-top:0.5pt solid rgb(0,0,25=
+3);border-right:none;border-bottom:0.5pt solid rgb(0,0,253);border-left:non=
+e;background:yellow;padding:0px;font-family:Calibri,sans-serif">=C2=A0</td>
+  <td colspan=3D"2" class=3D"gmail-xl118" style=3D"color:red;font-size:9pt;=
+font-weight:700;text-align:right;vertical-align:middle;border-top:0.5pt sol=
+id rgb(0,0,253);border-right:none;border-bottom:0.5pt solid rgb(0,0,253);bo=
+rder-left:none;background:yellow;padding:0px;font-family:Calibri,sans-serif=
+">=C2=A0</td>
+  <td colspan=3D"2" class=3D"gmail-xl119" style=3D"color:windowtext;font-si=
+ze:9pt;text-align:center;vertical-align:middle;border-top:0.5pt solid rgb(0=
+,0,253);border-right:none;border-bottom:0.5pt solid rgb(0,0,253);border-lef=
+t:none;background:yellow;padding:0px;font-family:Calibri,sans-serif">=C2=A0=
+</td>
+  <td colspan=3D"2" class=3D"gmail-xl117" style=3D"color:black;font-size:9p=
+t;text-align:center;vertical-align:middle;border-top:0.5pt solid rgb(0,0,25=
+3);border-right:none;border-bottom:0.5pt solid rgb(0,0,253);border-left:non=
+e;background:yellow;padding:0px;font-family:Calibri,sans-serif">=C2=A0</td>
+  <td colspan=3D"2" class=3D"gmail-xl117" style=3D"border-right:0.5pt solid=
+ rgb(0,0,253);color:black;font-size:9pt;text-align:center;vertical-align:mi=
+ddle;border-top:0.5pt solid rgb(0,0,253);border-bottom:0.5pt solid rgb(0,0,=
+253);border-left:none;background:yellow;padding:0px;font-family:Calibri,san=
+s-serif">=C2=A0</td>
+  <td class=3D"gmail-xl71" align=3D"right" style=3D"padding:0px;color:black=
+;font-size:11pt;font-family:Calibri,sans-serif;vertical-align:bottom;border=
+:none">00:00</td>
+  <td class=3D"gmail-xl73" style=3D"background:yellow;padding:0px;color:bla=
+ck;font-size:11pt;font-family:Calibri,sans-serif;vertical-align:bottom;bord=
+er:none">=C2=A0</td>
+ </tr>
+ <tr height=3D"20" style=3D"height:15pt">
+  <td height=3D"20" class=3D"gmail-xl70" style=3D"height:15pt;border-top:no=
+ne;color:blue;font-size:9pt;vertical-align:middle;border-right:0.5pt solid =
+rgb(0,0,253);border-bottom:0.5pt solid rgb(0,0,253);border-left:0.5pt solid=
+ rgb(0,0,253);padding:0px;font-family:Calibri,sans-serif">16 Mo</td>
+  <td colspan=3D"2" class=3D"gmail-xl140" style=3D"border-right:0.5pt solid=
+ rgb(0,0,253);border-left:none;color:black;font-size:9pt;text-align:center;=
+vertical-align:middle;border-top:0.5pt solid rgb(0,0,253);border-bottom:0.5=
+pt solid rgb(0,0,253);padding:0px;font-family:Calibri,sans-serif">=C2=A0</t=
+d>
+  <td colspan=3D"3" class=3D"gmail-xl140" style=3D"border-right:0.5pt solid=
+ rgb(0,0,253);border-left:none;color:black;font-size:9pt;text-align:center;=
+vertical-align:middle;border-top:0.5pt solid rgb(0,0,253);border-bottom:0.5=
+pt solid rgb(0,0,253);padding:0px;font-family:Calibri,sans-serif">09:55</td=
+>
+  <td colspan=3D"2" class=3D"gmail-xl140" style=3D"border-right:0.5pt solid=
+ rgb(0,0,253);border-left:none;color:black;font-size:9pt;text-align:center;=
+vertical-align:middle;border-top:0.5pt solid rgb(0,0,253);border-bottom:0.5=
+pt solid rgb(0,0,253);padding:0px;font-family:Calibri,sans-serif">=C2=A0</t=
+d>
+  <td colspan=3D"2" class=3D"gmail-xl140" style=3D"border-right:0.5pt solid=
+ rgb(0,0,253);border-left:none;color:black;font-size:9pt;text-align:center;=
+vertical-align:middle;border-top:0.5pt solid rgb(0,0,253);border-bottom:0.5=
+pt solid rgb(0,0,253);padding:0px;font-family:Calibri,sans-serif">=C2=A0</t=
+d>
+  <td colspan=3D"2" class=3D"gmail-xl140" style=3D"border-right:0.5pt solid=
+ rgb(0,0,253);border-left:none;color:black;font-size:9pt;text-align:center;=
+vertical-align:middle;border-top:0.5pt solid rgb(0,0,253);border-bottom:0.5=
+pt solid rgb(0,0,253);padding:0px;font-family:Calibri,sans-serif">=C2=A0</t=
+d>
+  <td colspan=3D"2" class=3D"gmail-xl140" style=3D"border-right:0.5pt solid=
+ rgb(0,0,253);border-left:none;color:black;font-size:9pt;text-align:center;=
+vertical-align:middle;border-top:0.5pt solid rgb(0,0,253);border-bottom:0.5=
+pt solid rgb(0,0,253);padding:0px;font-family:Calibri,sans-serif">19:12</td=
+>
+  <td class=3D"gmail-xl71" align=3D"right" style=3D"padding:0px;color:black=
+;font-size:11pt;font-family:Calibri,sans-serif;vertical-align:bottom;border=
+:none">09:17</td>
+  <td style=3D"padding:0px;color:black;font-size:11pt;font-family:Calibri,s=
+ans-serif;vertical-align:bottom;border:none"></td>
+ </tr>
+ <tr height=3D"20" style=3D"height:15pt">
+  <td height=3D"20" class=3D"gmail-xl70" style=3D"height:15pt;border-top:no=
+ne;color:blue;font-size:9pt;vertical-align:middle;border-right:0.5pt solid =
+rgb(0,0,253);border-bottom:0.5pt solid rgb(0,0,253);border-left:0.5pt solid=
+ rgb(0,0,253);padding:0px;font-family:Calibri,sans-serif">17 Tu</td>
+  <td colspan=3D"2" class=3D"gmail-xl140" style=3D"border-right:0.5pt solid=
+ rgb(0,0,253);border-left:none;color:black;font-size:9pt;text-align:center;=
+vertical-align:middle;border-top:0.5pt solid rgb(0,0,253);border-bottom:0.5=
+pt solid rgb(0,0,253);padding:0px;font-family:Calibri,sans-serif">=C2=A0</t=
+d>
+  <td colspan=3D"3" class=3D"gmail-xl140" style=3D"border-right:0.5pt solid=
+ rgb(0,0,253);border-left:none;color:black;font-size:9pt;text-align:center;=
+vertical-align:middle;border-top:0.5pt solid rgb(0,0,253);border-bottom:0.5=
+pt solid rgb(0,0,253);padding:0px;font-family:Calibri,sans-serif">10:07</td=
+>
+  <td colspan=3D"2" class=3D"gmail-xl140" style=3D"border-right:0.5pt solid=
+ rgb(0,0,253);border-left:none;color:black;font-size:9pt;text-align:center;=
+vertical-align:middle;border-top:0.5pt solid rgb(0,0,253);border-bottom:0.5=
+pt solid rgb(0,0,253);padding:0px;font-family:Calibri,sans-serif">=C2=A0</t=
+d>
+  <td colspan=3D"2" class=3D"gmail-xl140" style=3D"border-right:0.5pt solid=
+ rgb(0,0,253);border-left:none;color:black;font-size:9pt;text-align:center;=
+vertical-align:middle;border-top:0.5pt solid rgb(0,0,253);border-bottom:0.5=
+pt solid rgb(0,0,253);padding:0px;font-family:Calibri,sans-serif">=C2=A0</t=
+d>
+  <td colspan=3D"2" class=3D"gmail-xl140" style=3D"border-right:0.5pt solid=
+ rgb(0,0,253);border-left:none;color:black;font-size:9pt;text-align:center;=
+vertical-align:middle;border-top:0.5pt solid rgb(0,0,253);border-bottom:0.5=
+pt solid rgb(0,0,253);padding:0px;font-family:Calibri,sans-serif">=C2=A0</t=
+d>
+  <td colspan=3D"2" class=3D"gmail-xl140" style=3D"border-right:0.5pt solid=
+ rgb(0,0,253);border-left:none;color:black;font-size:9pt;text-align:center;=
+vertical-align:middle;border-top:0.5pt solid rgb(0,0,253);border-bottom:0.5=
+pt solid rgb(0,0,253);padding:0px;font-family:Calibri,sans-serif">19:17</td=
+>
+  <td class=3D"gmail-xl71" align=3D"right" style=3D"padding:0px;color:black=
+;font-size:11pt;font-family:Calibri,sans-serif;vertical-align:bottom;border=
+:none">09:10</td>
+  <td style=3D"padding:0px;color:black;font-size:11pt;font-family:Calibri,s=
+ans-serif;vertical-align:bottom;border:none"></td>
+ </tr>
+ <tr height=3D"20" style=3D"height:15pt">
+  <td height=3D"20" class=3D"gmail-xl70" style=3D"height:15pt;border-top:no=
+ne;color:blue;font-size:9pt;vertical-align:middle;border-right:0.5pt solid =
+rgb(0,0,253);border-bottom:0.5pt solid rgb(0,0,253);border-left:0.5pt solid=
+ rgb(0,0,253);padding:0px;font-family:Calibri,sans-serif">18 We</td>
+  <td colspan=3D"2" class=3D"gmail-xl140" style=3D"border-right:0.5pt solid=
+ rgb(0,0,253);border-left:none;color:black;font-size:9pt;text-align:center;=
+vertical-align:middle;border-top:0.5pt solid rgb(0,0,253);border-bottom:0.5=
+pt solid rgb(0,0,253);padding:0px;font-family:Calibri,sans-serif">=C2=A0</t=
+d>
+  <td colspan=3D"3" class=3D"gmail-xl140" style=3D"border-right:0.5pt solid=
+ rgb(0,0,253);border-left:none;color:black;font-size:9pt;text-align:center;=
+vertical-align:middle;border-top:0.5pt solid rgb(0,0,253);border-bottom:0.5=
+pt solid rgb(0,0,253);padding:0px;font-family:Calibri,sans-serif">10:10</td=
+>
+  <td colspan=3D"2" class=3D"gmail-xl140" style=3D"border-right:0.5pt solid=
+ rgb(0,0,253);border-left:none;color:black;font-size:9pt;text-align:center;=
+vertical-align:middle;border-top:0.5pt solid rgb(0,0,253);border-bottom:0.5=
+pt solid rgb(0,0,253);padding:0px;font-family:Calibri,sans-serif">=C2=A0</t=
+d>
+  <td colspan=3D"2" class=3D"gmail-xl140" style=3D"border-right:0.5pt solid=
+ rgb(0,0,253);border-left:none;color:black;font-size:9pt;text-align:center;=
+vertical-align:middle;border-top:0.5pt solid rgb(0,0,253);border-bottom:0.5=
+pt solid rgb(0,0,253);padding:0px;font-family:Calibri,sans-serif">=C2=A0</t=
+d>
+  <td colspan=3D"2" class=3D"gmail-xl140" style=3D"border-right:0.5pt solid=
+ rgb(0,0,253);border-left:none;color:black;font-size:9pt;text-align:center;=
+vertical-align:middle;border-top:0.5pt solid rgb(0,0,253);border-bottom:0.5=
+pt solid rgb(0,0,253);padding:0px;font-family:Calibri,sans-serif">=C2=A0</t=
+d>
+  <td colspan=3D"2" class=3D"gmail-xl140" style=3D"border-right:0.5pt solid=
+ rgb(0,0,253);border-left:none;color:black;font-size:9pt;text-align:center;=
+vertical-align:middle;border-top:0.5pt solid rgb(0,0,253);border-bottom:0.5=
+pt solid rgb(0,0,253);padding:0px;font-family:Calibri,sans-serif">21:47</td=
+>
+  <td class=3D"gmail-xl71" align=3D"right" style=3D"padding:0px;color:black=
+;font-size:11pt;font-family:Calibri,sans-serif;vertical-align:bottom;border=
+:none">11:37</td>
+  <td style=3D"padding:0px;color:black;font-size:11pt;font-family:Calibri,s=
+ans-serif;vertical-align:bottom;border:none"></td>
+ </tr>
+ <tr height=3D"20" style=3D"height:15pt">
+  <td height=3D"20" class=3D"gmail-xl80" style=3D"height:15pt;border-top:no=
+ne;color:white;font-size:9pt;vertical-align:middle;border-right:0.5pt solid=
+ rgb(0,0,253);border-bottom:0.5pt solid rgb(0,0,253);border-left:0.5pt soli=
+d rgb(0,0,253);background:black;padding:0px;font-family:Calibri,sans-serif"=
+>19 Th</td>
+  <td colspan=3D"2" class=3D"gmail-xl131" style=3D"border-right:0.5pt solid=
+ rgb(0,0,253);border-left:none;color:white;font-size:9pt;text-align:center;=
+vertical-align:middle;border-top:0.5pt solid rgb(0,0,253);border-bottom:0.5=
+pt solid rgb(0,0,253);background:black;padding:0px;font-family:Calibri,sans=
+-serif">=C2=A0</td>
+  <td colspan=3D"3" class=3D"gmail-xl131" style=3D"border-right:0.5pt solid=
+ rgb(0,0,253);border-left:none;color:white;font-size:9pt;text-align:center;=
+vertical-align:middle;border-top:0.5pt solid rgb(0,0,253);border-bottom:0.5=
+pt solid rgb(0,0,253);background:black;padding:0px;font-family:Calibri,sans=
+-serif">10:20</td>
+  <td colspan=3D"2" class=3D"gmail-xl131" style=3D"border-right:0.5pt solid=
+ rgb(0,0,253);border-left:none;color:white;font-size:9pt;text-align:center;=
+vertical-align:middle;border-top:0.5pt solid rgb(0,0,253);border-bottom:0.5=
+pt solid rgb(0,0,253);background:black;padding:0px;font-family:Calibri,sans=
+-serif">=C2=A0</td>
+  <td colspan=3D"2" class=3D"gmail-xl131" style=3D"border-right:0.5pt solid=
+ rgb(0,0,253);border-left:none;color:white;font-size:9pt;text-align:center;=
+vertical-align:middle;border-top:0.5pt solid rgb(0,0,253);border-bottom:0.5=
+pt solid rgb(0,0,253);background:black;padding:0px;font-family:Calibri,sans=
+-serif">=C2=A0</td>
+  <td colspan=3D"2" class=3D"gmail-xl131" style=3D"border-right:0.5pt solid=
+ rgb(0,0,253);border-left:none;color:white;font-size:9pt;text-align:center;=
+vertical-align:middle;border-top:0.5pt solid rgb(0,0,253);border-bottom:0.5=
+pt solid rgb(0,0,253);background:black;padding:0px;font-family:Calibri,sans=
+-serif">=C2=A0</td>
+  <td colspan=3D"2" class=3D"gmail-xl131" style=3D"border-right:0.5pt solid=
+ rgb(0,0,253);border-left:none;color:white;font-size:9pt;text-align:center;=
+vertical-align:middle;border-top:0.5pt solid rgb(0,0,253);border-bottom:0.5=
+pt solid rgb(0,0,253);background:black;padding:0px;font-family:Calibri,sans=
+-serif">18:39</td>
+  <td class=3D"gmail-xl81" align=3D"right" style=3D"color:white;background:=
+black;padding:0px;font-size:11pt;font-family:Calibri,sans-serif;vertical-al=
+ign:bottom;border:none">08:19</td>
+  <td class=3D"gmail-xl82" style=3D"color:white;background:black;padding:0p=
+x;font-size:11pt;font-family:Calibri,sans-serif;vertical-align:bottom;borde=
+r:none">=C2=A0</td>
+ </tr>
+ <tr height=3D"20" style=3D"height:15pt">
+  <td height=3D"20" class=3D"gmail-xl83" style=3D"height:15pt;border-top:no=
+ne;color:blue;font-size:9pt;vertical-align:middle;border-right:0.5pt solid =
+rgb(0,0,253);border-bottom:0.5pt solid rgb(0,0,253);border-left:0.5pt solid=
+ rgb(0,0,253);background:rgb(0,176,240);padding:0px;font-family:Calibri,san=
+s-serif">20 Fr</td>
+  <td colspan=3D"2" class=3D"gmail-xl143" style=3D"border-right:0.5pt solid=
+ rgb(0,0,253);border-left:none;color:black;font-size:9pt;text-align:center;=
+vertical-align:middle;border-top:0.5pt solid rgb(0,0,253);border-bottom:0.5=
+pt solid rgb(0,0,253);background:rgb(0,176,240);padding:0px;font-family:Cal=
+ibri,sans-serif">=C2=A0</td>
+  <td colspan=3D"3" class=3D"gmail-xl143" style=3D"border-right:0.5pt solid=
+ rgb(0,0,253);border-left:none;color:black;font-size:9pt;text-align:center;=
+vertical-align:middle;border-top:0.5pt solid rgb(0,0,253);border-bottom:0.5=
+pt solid rgb(0,0,253);background:rgb(0,176,240);padding:0px;font-family:Cal=
+ibri,sans-serif">10:18</td>
+  <td colspan=3D"2" class=3D"gmail-xl143" style=3D"border-right:0.5pt solid=
+ rgb(0,0,253);border-left:none;color:black;font-size:9pt;text-align:center;=
+vertical-align:middle;border-top:0.5pt solid rgb(0,0,253);border-bottom:0.5=
+pt solid rgb(0,0,253);background:rgb(0,176,240);padding:0px;font-family:Cal=
+ibri,sans-serif">=C2=A0</td>
+  <td colspan=3D"2" class=3D"gmail-xl143" style=3D"border-right:0.5pt solid=
+ rgb(0,0,253);border-left:none;color:black;font-size:9pt;text-align:center;=
+vertical-align:middle;border-top:0.5pt solid rgb(0,0,253);border-bottom:0.5=
+pt solid rgb(0,0,253);background:rgb(0,176,240);padding:0px;font-family:Cal=
+ibri,sans-serif">=C2=A0</td>
+  <td colspan=3D"2" class=3D"gmail-xl143" style=3D"border-right:0.5pt solid=
+ rgb(0,0,253);border-left:none;color:black;font-size:9pt;text-align:center;=
+vertical-align:middle;border-top:0.5pt solid rgb(0,0,253);border-bottom:0.5=
+pt solid rgb(0,0,253);background:rgb(0,176,240);padding:0px;font-family:Cal=
+ibri,sans-serif">=C2=A0</td>
+  <td colspan=3D"2" class=3D"gmail-xl143" style=3D"border-right:0.5pt solid=
+ rgb(0,0,253);border-left:none;color:black;font-size:9pt;text-align:center;=
+vertical-align:middle;border-top:0.5pt solid rgb(0,0,253);border-bottom:0.5=
+pt solid rgb(0,0,253);background:rgb(0,176,240);padding:0px;font-family:Cal=
+ibri,sans-serif">19:18</td>
+  <td class=3D"gmail-xl84" align=3D"right" style=3D"background:rgb(0,176,24=
+0);padding:0px;color:black;font-size:11pt;font-family:Calibri,sans-serif;ve=
+rtical-align:bottom;border:none">09:00</td>
+  <td class=3D"gmail-xl85" style=3D"background:rgb(0,176,240);padding:0px;c=
+olor:black;font-size:11pt;font-family:Calibri,sans-serif;vertical-align:bot=
+tom;border:none">=C2=A0</td>
+ </tr>
+ <tr height=3D"20" style=3D"height:15pt">
+  <td height=3D"20" class=3D"gmail-xl79" style=3D"height:15pt;border-top:no=
+ne;color:red;font-size:9pt;vertical-align:middle;border-right:0.5pt solid r=
+gb(0,0,253);border-bottom:0.5pt solid rgb(0,0,253);border-left:0.5pt solid =
+rgb(0,0,253);background:rgb(146,208,80);padding:0px;font-family:Calibri,san=
+s-serif">21 Sa</td>
+  <td colspan=3D"2" class=3D"gmail-xl134" style=3D"border-left:none;color:b=
+lue;font-size:9pt;text-align:center;vertical-align:middle;border-top:0.5pt =
+solid rgb(0,0,253);border-right:0.5pt solid rgb(0,0,253);border-bottom:0.5p=
+t solid rgb(0,0,253);background:rgb(146,208,80);padding:0px;font-family:Cal=
+ibri,sans-serif">=C2=A0</td>
+  <td colspan=3D"3" class=3D"gmail-xl136" style=3D"color:black;font-size:9p=
+t;text-align:center;vertical-align:middle;border-top:0.5pt solid rgb(0,0,25=
+3);border-right:none;border-bottom:0.5pt solid rgb(0,0,253);border-left:non=
+e;background:rgb(146,208,80);padding:0px;font-family:Calibri,sans-serif">=
+=C2=A0</td>
+  <td colspan=3D"2" class=3D"gmail-xl137" style=3D"color:red;font-size:9pt;=
+font-weight:700;text-align:right;vertical-align:middle;border-top:0.5pt sol=
+id rgb(0,0,253);border-right:none;border-bottom:0.5pt solid rgb(0,0,253);bo=
+rder-left:none;background:rgb(146,208,80);padding:0px;font-family:Calibri,s=
+ans-serif">=C2=A0</td>
+  <td colspan=3D"2" class=3D"gmail-xl138" style=3D"color:windowtext;font-si=
+ze:9pt;text-align:center;vertical-align:middle;border-top:0.5pt solid rgb(0=
+,0,253);border-right:none;border-bottom:0.5pt solid rgb(0,0,253);border-lef=
+t:none;background:rgb(146,208,80);padding:0px;font-family:Calibri,sans-seri=
+f">=C2=A0</td>
+  <td colspan=3D"2" class=3D"gmail-xl136" style=3D"color:black;font-size:9p=
+t;text-align:center;vertical-align:middle;border-top:0.5pt solid rgb(0,0,25=
+3);border-right:none;border-bottom:0.5pt solid rgb(0,0,253);border-left:non=
+e;background:rgb(146,208,80);padding:0px;font-family:Calibri,sans-serif">=
+=C2=A0</td>
+  <td colspan=3D"2" class=3D"gmail-xl136" style=3D"border-right:0.5pt solid=
+ rgb(0,0,253);color:black;font-size:9pt;text-align:center;vertical-align:mi=
+ddle;border-top:0.5pt solid rgb(0,0,253);border-bottom:0.5pt solid rgb(0,0,=
+253);border-left:none;background:rgb(146,208,80);padding:0px;font-family:Ca=
+libri,sans-serif">=C2=A0</td>
+  <td class=3D"gmail-xl71" align=3D"right" style=3D"padding:0px;color:black=
+;font-size:11pt;font-family:Calibri,sans-serif;vertical-align:bottom;border=
+:none">00:00</td>
+  <td class=3D"gmail-xl75" style=3D"background:rgb(146,208,80);padding:0px;=
+color:black;font-size:11pt;font-family:Calibri,sans-serif;vertical-align:bo=
+ttom;border:none">=C2=A0</td>
+ </tr>
+ <tr height=3D"20" style=3D"height:15pt">
+  <td height=3D"20" class=3D"gmail-xl72" style=3D"height:15pt;border-top:no=
+ne;color:red;font-size:9pt;vertical-align:middle;border-right:0.5pt solid r=
+gb(0,0,253);border-bottom:0.5pt solid rgb(0,0,253);border-left:0.5pt solid =
+rgb(0,0,253);background:yellow;padding:0px;font-family:Calibri,sans-serif">=
+22 Su</td>
+  <td colspan=3D"2" class=3D"gmail-xl115" style=3D"border-left:none;color:b=
+lue;font-size:9pt;text-align:center;vertical-align:middle;border-top:0.5pt =
+solid rgb(0,0,253);border-right:0.5pt solid rgb(0,0,253);border-bottom:0.5p=
+t solid rgb(0,0,253);background:yellow;padding:0px;font-family:Calibri,sans=
+-serif">=C2=A0</td>
+  <td colspan=3D"3" class=3D"gmail-xl117" style=3D"color:black;font-size:9p=
+t;text-align:center;vertical-align:middle;border-top:0.5pt solid rgb(0,0,25=
+3);border-right:none;border-bottom:0.5pt solid rgb(0,0,253);border-left:non=
+e;background:yellow;padding:0px;font-family:Calibri,sans-serif">=C2=A0</td>
+  <td colspan=3D"2" class=3D"gmail-xl118" style=3D"color:red;font-size:9pt;=
+font-weight:700;text-align:right;vertical-align:middle;border-top:0.5pt sol=
+id rgb(0,0,253);border-right:none;border-bottom:0.5pt solid rgb(0,0,253);bo=
+rder-left:none;background:yellow;padding:0px;font-family:Calibri,sans-serif=
+">=C2=A0</td>
+  <td colspan=3D"2" class=3D"gmail-xl119" style=3D"color:windowtext;font-si=
+ze:9pt;text-align:center;vertical-align:middle;border-top:0.5pt solid rgb(0=
+,0,253);border-right:none;border-bottom:0.5pt solid rgb(0,0,253);border-lef=
+t:none;background:yellow;padding:0px;font-family:Calibri,sans-serif">=C2=A0=
+</td>
+  <td colspan=3D"2" class=3D"gmail-xl117" style=3D"color:black;font-size:9p=
+t;text-align:center;vertical-align:middle;border-top:0.5pt solid rgb(0,0,25=
+3);border-right:none;border-bottom:0.5pt solid rgb(0,0,253);border-left:non=
+e;background:yellow;padding:0px;font-family:Calibri,sans-serif">=C2=A0</td>
+  <td colspan=3D"2" class=3D"gmail-xl117" style=3D"border-right:0.5pt solid=
+ rgb(0,0,253);color:black;font-size:9pt;text-align:center;vertical-align:mi=
+ddle;border-top:0.5pt solid rgb(0,0,253);border-bottom:0.5pt solid rgb(0,0,=
+253);border-left:none;background:yellow;padding:0px;font-family:Calibri,san=
+s-serif">=C2=A0</td>
+  <td class=3D"gmail-xl71" align=3D"right" style=3D"padding:0px;color:black=
+;font-size:11pt;font-family:Calibri,sans-serif;vertical-align:bottom;border=
+:none">00:00</td>
+  <td class=3D"gmail-xl73" style=3D"background:yellow;padding:0px;color:bla=
+ck;font-size:11pt;font-family:Calibri,sans-serif;vertical-align:bottom;bord=
+er:none">=C2=A0</td>
+ </tr>
+ <tr height=3D"20" style=3D"height:15pt">
+  <td height=3D"20" class=3D"gmail-xl80" style=3D"height:15pt;border-top:no=
+ne;color:white;font-size:9pt;vertical-align:middle;border-right:0.5pt solid=
+ rgb(0,0,253);border-bottom:0.5pt solid rgb(0,0,253);border-left:0.5pt soli=
+d rgb(0,0,253);background:black;padding:0px;font-family:Calibri,sans-serif"=
+>23 Mo</td>
+  <td colspan=3D"2" class=3D"gmail-xl131" style=3D"border-right:0.5pt solid=
+ rgb(0,0,253);border-left:none;color:white;font-size:9pt;text-align:center;=
+vertical-align:middle;border-top:0.5pt solid rgb(0,0,253);border-bottom:0.5=
+pt solid rgb(0,0,253);background:black;padding:0px;font-family:Calibri,sans=
+-serif">=C2=A0</td>
+  <td colspan=3D"3" class=3D"gmail-xl131" style=3D"border-right:0.5pt solid=
+ rgb(0,0,253);border-left:none;color:white;font-size:9pt;text-align:center;=
+vertical-align:middle;border-top:0.5pt solid rgb(0,0,253);border-bottom:0.5=
+pt solid rgb(0,0,253);background:black;padding:0px;font-family:Calibri,sans=
+-serif">10:56</td>
+  <td colspan=3D"2" class=3D"gmail-xl131" style=3D"border-right:0.5pt solid=
+ rgb(0,0,253);border-left:none;color:white;font-size:9pt;text-align:center;=
+vertical-align:middle;border-top:0.5pt solid rgb(0,0,253);border-bottom:0.5=
+pt solid rgb(0,0,253);background:black;padding:0px;font-family:Calibri,sans=
+-serif">=C2=A0</td>
+  <td colspan=3D"2" class=3D"gmail-xl131" style=3D"border-right:0.5pt solid=
+ rgb(0,0,253);border-left:none;color:white;font-size:9pt;text-align:center;=
+vertical-align:middle;border-top:0.5pt solid rgb(0,0,253);border-bottom:0.5=
+pt solid rgb(0,0,253);background:black;padding:0px;font-family:Calibri,sans=
+-serif">=C2=A0</td>
+  <td colspan=3D"2" class=3D"gmail-xl131" style=3D"border-right:0.5pt solid=
+ rgb(0,0,253);border-left:none;color:white;font-size:9pt;text-align:center;=
+vertical-align:middle;border-top:0.5pt solid rgb(0,0,253);border-bottom:0.5=
+pt solid rgb(0,0,253);background:black;padding:0px;font-family:Calibri,sans=
+-serif">=C2=A0</td>
+  <td colspan=3D"2" class=3D"gmail-xl131" style=3D"border-right:0.5pt solid=
+ rgb(0,0,253);border-left:none;color:white;font-size:9pt;text-align:center;=
+vertical-align:middle;border-top:0.5pt solid rgb(0,0,253);border-bottom:0.5=
+pt solid rgb(0,0,253);background:black;padding:0px;font-family:Calibri,sans=
+-serif">19:22</td>
+  <td class=3D"gmail-xl81" align=3D"right" style=3D"color:white;background:=
+black;padding:0px;font-size:11pt;font-family:Calibri,sans-serif;vertical-al=
+ign:bottom;border:none">08:26</td>
+  <td class=3D"gmail-xl82" style=3D"color:white;background:black;padding:0p=
+x;font-size:11pt;font-family:Calibri,sans-serif;vertical-align:bottom;borde=
+r:none">=C2=A0</td>
+ </tr>
+ <tr height=3D"20" style=3D"height:15pt">
+  <td height=3D"20" class=3D"gmail-xl80" style=3D"height:15pt;border-top:no=
+ne;color:white;font-size:9pt;vertical-align:middle;border-right:0.5pt solid=
+ rgb(0,0,253);border-bottom:0.5pt solid rgb(0,0,253);border-left:0.5pt soli=
+d rgb(0,0,253);background:black;padding:0px;font-family:Calibri,sans-serif"=
+>24 Tu</td>
+  <td colspan=3D"2" class=3D"gmail-xl131" style=3D"border-right:0.5pt solid=
+ rgb(0,0,253);border-left:none;color:white;font-size:9pt;text-align:center;=
+vertical-align:middle;border-top:0.5pt solid rgb(0,0,253);border-bottom:0.5=
+pt solid rgb(0,0,253);background:black;padding:0px;font-family:Calibri,sans=
+-serif">=C2=A0</td>
+  <td colspan=3D"3" class=3D"gmail-xl131" style=3D"border-right:0.5pt solid=
+ rgb(0,0,253);border-left:none;color:white;font-size:9pt;text-align:center;=
+vertical-align:middle;border-top:0.5pt solid rgb(0,0,253);border-bottom:0.5=
+pt solid rgb(0,0,253);background:black;padding:0px;font-family:Calibri,sans=
+-serif">11:07</td>
+  <td colspan=3D"2" class=3D"gmail-xl131" style=3D"border-right:0.5pt solid=
+ rgb(0,0,253);border-left:none;color:white;font-size:9pt;text-align:center;=
+vertical-align:middle;border-top:0.5pt solid rgb(0,0,253);border-bottom:0.5=
+pt solid rgb(0,0,253);background:black;padding:0px;font-family:Calibri,sans=
+-serif">=C2=A0</td>
+  <td colspan=3D"2" class=3D"gmail-xl131" style=3D"border-right:0.5pt solid=
+ rgb(0,0,253);border-left:none;color:white;font-size:9pt;text-align:center;=
+vertical-align:middle;border-top:0.5pt solid rgb(0,0,253);border-bottom:0.5=
+pt solid rgb(0,0,253);background:black;padding:0px;font-family:Calibri,sans=
+-serif">=C2=A0</td>
+  <td colspan=3D"2" class=3D"gmail-xl131" style=3D"border-right:0.5pt solid=
+ rgb(0,0,253);border-left:none;color:white;font-size:9pt;text-align:center;=
+vertical-align:middle;border-top:0.5pt solid rgb(0,0,253);border-bottom:0.5=
+pt solid rgb(0,0,253);background:black;padding:0px;font-family:Calibri,sans=
+-serif">=C2=A0</td>
+  <td colspan=3D"2" class=3D"gmail-xl131" style=3D"border-right:0.5pt solid=
+ rgb(0,0,253);border-left:none;color:white;font-size:9pt;text-align:center;=
+vertical-align:middle;border-top:0.5pt solid rgb(0,0,253);border-bottom:0.5=
+pt solid rgb(0,0,253);background:black;padding:0px;font-family:Calibri,sans=
+-serif">19:15</td>
+  <td class=3D"gmail-xl81" align=3D"right" style=3D"color:white;background:=
+black;padding:0px;font-size:11pt;font-family:Calibri,sans-serif;vertical-al=
+ign:bottom;border:none">08:08</td>
+  <td class=3D"gmail-xl82" style=3D"color:white;background:black;padding:0p=
+x;font-size:11pt;font-family:Calibri,sans-serif;vertical-align:bottom;borde=
+r:none">=C2=A0</td>
+ </tr>
+ <tr height=3D"20" style=3D"height:15pt">
+  <td height=3D"20" class=3D"gmail-xl92" style=3D"height:15pt;border-top:no=
+ne;color:white;font-size:9pt;vertical-align:middle;border-right:0.5pt solid=
+ rgb(0,0,253);border-bottom:0.5pt solid rgb(0,0,253);border-left:0.5pt soli=
+d rgb(0,0,253);background:rgb(244,176,132);padding:0px;font-family:Calibri,=
+sans-serif">25 We</td>
+  <td colspan=3D"2" class=3D"gmail-xl152" style=3D"border-right:0.5pt solid=
+ rgb(0,0,253);border-left:none;color:white;font-size:9pt;text-align:center;=
+vertical-align:middle;border-top:0.5pt solid rgb(0,0,253);border-bottom:0.5=
+pt solid rgb(0,0,253);background:rgb(244,176,132);padding:0px;font-family:C=
+alibri,sans-serif">=C2=A0</td>
+  <td colspan=3D"3" class=3D"gmail-xl152" style=3D"border-right:0.5pt solid=
+ rgb(0,0,253);border-left:none;color:white;font-size:9pt;text-align:center;=
+vertical-align:middle;border-top:0.5pt solid rgb(0,0,253);border-bottom:0.5=
+pt solid rgb(0,0,253);background:rgb(244,176,132);padding:0px;font-family:C=
+alibri,sans-serif">10:42</td>
+  <td colspan=3D"2" class=3D"gmail-xl152" style=3D"border-right:0.5pt solid=
+ rgb(0,0,253);border-left:none;color:white;font-size:9pt;text-align:center;=
+vertical-align:middle;border-top:0.5pt solid rgb(0,0,253);border-bottom:0.5=
+pt solid rgb(0,0,253);background:rgb(244,176,132);padding:0px;font-family:C=
+alibri,sans-serif">=C2=A0</td>
+  <td colspan=3D"2" class=3D"gmail-xl152" style=3D"border-right:0.5pt solid=
+ rgb(0,0,253);border-left:none;color:white;font-size:9pt;text-align:center;=
+vertical-align:middle;border-top:0.5pt solid rgb(0,0,253);border-bottom:0.5=
+pt solid rgb(0,0,253);background:rgb(244,176,132);padding:0px;font-family:C=
+alibri,sans-serif">=C2=A0</td>
+  <td colspan=3D"2" class=3D"gmail-xl152" style=3D"border-right:0.5pt solid=
+ rgb(0,0,253);border-left:none;color:white;font-size:9pt;text-align:center;=
+vertical-align:middle;border-top:0.5pt solid rgb(0,0,253);border-bottom:0.5=
+pt solid rgb(0,0,253);background:rgb(244,176,132);padding:0px;font-family:C=
+alibri,sans-serif">=C2=A0</td>
+  <td colspan=3D"2" class=3D"gmail-xl152" style=3D"border-right:0.5pt solid=
+ rgb(0,0,253);border-left:none;color:white;font-size:9pt;text-align:center;=
+vertical-align:middle;border-top:0.5pt solid rgb(0,0,253);border-bottom:0.5=
+pt solid rgb(0,0,253);background:rgb(244,176,132);padding:0px;font-family:C=
+alibri,sans-serif">15:52</td>
+  <td class=3D"gmail-xl93" align=3D"right" style=3D"color:white;background:=
+rgb(244,176,132);padding:0px;font-size:11pt;font-family:Calibri,sans-serif;=
+vertical-align:bottom;border:none">05:10</td>
+  <td class=3D"gmail-xl94" style=3D"color:white;background:rgb(244,176,132)=
+;padding:0px;font-size:11pt;font-family:Calibri,sans-serif;vertical-align:b=
+ottom;border:none">=C2=A0</td>
+ </tr>
+ <tr height=3D"20" style=3D"height:15pt">
+  <td height=3D"20" class=3D"gmail-xl80" style=3D"height:15pt;border-top:no=
+ne;color:white;font-size:9pt;vertical-align:middle;border-right:0.5pt solid=
+ rgb(0,0,253);border-bottom:0.5pt solid rgb(0,0,253);border-left:0.5pt soli=
+d rgb(0,0,253);background:black;padding:0px;font-family:Calibri,sans-serif"=
+>26 Th</td>
+  <td colspan=3D"2" class=3D"gmail-xl131" style=3D"border-right:0.5pt solid=
+ rgb(0,0,253);border-left:none;color:white;font-size:9pt;text-align:center;=
+vertical-align:middle;border-top:0.5pt solid rgb(0,0,253);border-bottom:0.5=
+pt solid rgb(0,0,253);background:black;padding:0px;font-family:Calibri,sans=
+-serif">=C2=A0</td>
+  <td colspan=3D"3" class=3D"gmail-xl131" style=3D"border-right:0.5pt solid=
+ rgb(0,0,253);border-left:none;color:white;font-size:9pt;text-align:center;=
+vertical-align:middle;border-top:0.5pt solid rgb(0,0,253);border-bottom:0.5=
+pt solid rgb(0,0,253);background:black;padding:0px;font-family:Calibri,sans=
+-serif">10:54</td>
+  <td colspan=3D"2" class=3D"gmail-xl131" style=3D"border-right:0.5pt solid=
+ rgb(0,0,253);border-left:none;color:white;font-size:9pt;text-align:center;=
+vertical-align:middle;border-top:0.5pt solid rgb(0,0,253);border-bottom:0.5=
+pt solid rgb(0,0,253);background:black;padding:0px;font-family:Calibri,sans=
+-serif">=C2=A0</td>
+  <td colspan=3D"2" class=3D"gmail-xl131" style=3D"border-right:0.5pt solid=
+ rgb(0,0,253);border-left:none;color:white;font-size:9pt;text-align:center;=
+vertical-align:middle;border-top:0.5pt solid rgb(0,0,253);border-bottom:0.5=
+pt solid rgb(0,0,253);background:black;padding:0px;font-family:Calibri,sans=
+-serif">=C2=A0</td>
+  <td colspan=3D"2" class=3D"gmail-xl131" style=3D"border-right:0.5pt solid=
+ rgb(0,0,253);border-left:none;color:white;font-size:9pt;text-align:center;=
+vertical-align:middle;border-top:0.5pt solid rgb(0,0,253);border-bottom:0.5=
+pt solid rgb(0,0,253);background:black;padding:0px;font-family:Calibri,sans=
+-serif">=C2=A0</td>
+  <td colspan=3D"2" class=3D"gmail-xl131" style=3D"border-right:0.5pt solid=
+ rgb(0,0,253);border-left:none;color:white;font-size:9pt;text-align:center;=
+vertical-align:middle;border-top:0.5pt solid rgb(0,0,253);border-bottom:0.5=
+pt solid rgb(0,0,253);background:black;padding:0px;font-family:Calibri,sans=
+-serif">19:13</td>
+  <td class=3D"gmail-xl81" align=3D"right" style=3D"color:white;background:=
+black;padding:0px;font-size:11pt;font-family:Calibri,sans-serif;vertical-al=
+ign:bottom;border:none">08:19</td>
+  <td class=3D"gmail-xl82" style=3D"color:white;background:black;padding:0p=
+x;font-size:11pt;font-family:Calibri,sans-serif;vertical-align:bottom;borde=
+r:none">=C2=A0</td>
+ </tr>
+ <tr height=3D"20" style=3D"height:15pt">
+  <td height=3D"20" class=3D"gmail-xl80" style=3D"height:15pt;border-top:no=
+ne;color:white;font-size:9pt;vertical-align:middle;border-right:0.5pt solid=
+ rgb(0,0,253);border-bottom:0.5pt solid rgb(0,0,253);border-left:0.5pt soli=
+d rgb(0,0,253);background:black;padding:0px;font-family:Calibri,sans-serif"=
+>27 Fr</td>
+  <td colspan=3D"2" class=3D"gmail-xl131" style=3D"border-right:0.5pt solid=
+ rgb(0,0,253);border-left:none;color:white;font-size:9pt;text-align:center;=
+vertical-align:middle;border-top:0.5pt solid rgb(0,0,253);border-bottom:0.5=
+pt solid rgb(0,0,253);background:black;padding:0px;font-family:Calibri,sans=
+-serif">=C2=A0</td>
+  <td colspan=3D"3" class=3D"gmail-xl131" style=3D"border-right:0.5pt solid=
+ rgb(0,0,253);border-left:none;color:white;font-size:9pt;text-align:center;=
+vertical-align:middle;border-top:0.5pt solid rgb(0,0,253);border-bottom:0.5=
+pt solid rgb(0,0,253);background:black;padding:0px;font-family:Calibri,sans=
+-serif">11:24</td>
+  <td colspan=3D"2" class=3D"gmail-xl131" style=3D"border-right:0.5pt solid=
+ rgb(0,0,253);border-left:none;color:white;font-size:9pt;text-align:center;=
+vertical-align:middle;border-top:0.5pt solid rgb(0,0,253);border-bottom:0.5=
+pt solid rgb(0,0,253);background:black;padding:0px;font-family:Calibri,sans=
+-serif">=C2=A0</td>
+  <td colspan=3D"2" class=3D"gmail-xl131" style=3D"border-right:0.5pt solid=
+ rgb(0,0,253);border-left:none;color:white;font-size:9pt;text-align:center;=
+vertical-align:middle;border-top:0.5pt solid rgb(0,0,253);border-bottom:0.5=
+pt solid rgb(0,0,253);background:black;padding:0px;font-family:Calibri,sans=
+-serif">=C2=A0</td>
+  <td colspan=3D"2" class=3D"gmail-xl131" style=3D"border-right:0.5pt solid=
+ rgb(0,0,253);border-left:none;color:white;font-size:9pt;text-align:center;=
+vertical-align:middle;border-top:0.5pt solid rgb(0,0,253);border-bottom:0.5=
+pt solid rgb(0,0,253);background:black;padding:0px;font-family:Calibri,sans=
+-serif">=C2=A0</td>
+  <td colspan=3D"2" class=3D"gmail-xl131" style=3D"border-right:0.5pt solid=
+ rgb(0,0,253);border-left:none;color:white;font-size:9pt;text-align:center;=
+vertical-align:middle;border-top:0.5pt solid rgb(0,0,253);border-bottom:0.5=
+pt solid rgb(0,0,253);background:black;padding:0px;font-family:Calibri,sans=
+-serif">19:14</td>
+  <td class=3D"gmail-xl81" align=3D"right" style=3D"color:white;background:=
+black;padding:0px;font-size:11pt;font-family:Calibri,sans-serif;vertical-al=
+ign:bottom;border:none">07:50</td>
+  <td class=3D"gmail-xl82" style=3D"color:white;background:black;padding:0p=
+x;font-size:11pt;font-family:Calibri,sans-serif;vertical-align:bottom;borde=
+r:none">=C2=A0</td>
+ </tr>
+ <tr height=3D"20" style=3D"height:15pt">
+  <td height=3D"20" class=3D"gmail-xl69" style=3D"height:15pt;border-top:no=
+ne;color:red;font-size:9pt;vertical-align:middle;border-right:0.5pt solid r=
+gb(0,0,253);border-bottom:0.5pt solid rgb(0,0,253);border-left:0.5pt solid =
+rgb(0,0,253);padding:0px;font-family:Calibri,sans-serif">28 Sa</td>
+  <td colspan=3D"2" class=3D"gmail-xl140" style=3D"border-right:0.5pt solid=
+ rgb(0,0,253);border-left:none;color:black;font-size:9pt;text-align:center;=
+vertical-align:middle;border-top:0.5pt solid rgb(0,0,253);border-bottom:0.5=
+pt solid rgb(0,0,253);padding:0px;font-family:Calibri,sans-serif">=C2=A0</t=
+d>
+  <td colspan=3D"3" class=3D"gmail-xl140" style=3D"border-right:0.5pt solid=
+ rgb(0,0,253);border-left:none;color:black;font-size:9pt;text-align:center;=
+vertical-align:middle;border-top:0.5pt solid rgb(0,0,253);border-bottom:0.5=
+pt solid rgb(0,0,253);padding:0px;font-family:Calibri,sans-serif">09:58</td=
+>
+  <td colspan=3D"2" class=3D"gmail-xl140" style=3D"border-right:0.5pt solid=
+ rgb(0,0,253);border-left:none;color:black;font-size:9pt;text-align:center;=
+vertical-align:middle;border-top:0.5pt solid rgb(0,0,253);border-bottom:0.5=
+pt solid rgb(0,0,253);padding:0px;font-family:Calibri,sans-serif">=C2=A0</t=
+d>
+  <td colspan=3D"2" class=3D"gmail-xl140" style=3D"border-right:0.5pt solid=
+ rgb(0,0,253);border-left:none;color:black;font-size:9pt;text-align:center;=
+vertical-align:middle;border-top:0.5pt solid rgb(0,0,253);border-bottom:0.5=
+pt solid rgb(0,0,253);padding:0px;font-family:Calibri,sans-serif">=C2=A0</t=
+d>
+  <td colspan=3D"2" class=3D"gmail-xl140" style=3D"border-right:0.5pt solid=
+ rgb(0,0,253);border-left:none;color:black;font-size:9pt;text-align:center;=
+vertical-align:middle;border-top:0.5pt solid rgb(0,0,253);border-bottom:0.5=
+pt solid rgb(0,0,253);padding:0px;font-family:Calibri,sans-serif">=C2=A0</t=
+d>
+  <td colspan=3D"2" class=3D"gmail-xl140" style=3D"border-right:0.5pt solid=
+ rgb(0,0,253);border-left:none;color:black;font-size:9pt;text-align:center;=
+vertical-align:middle;border-top:0.5pt solid rgb(0,0,253);border-bottom:0.5=
+pt solid rgb(0,0,253);padding:0px;font-family:Calibri,sans-serif">20:00</td=
+>
+  <td class=3D"gmail-xl71" align=3D"right" style=3D"padding:0px;color:black=
+;font-size:11pt;font-family:Calibri,sans-serif;vertical-align:bottom;border=
+:none">10:02</td>
+  <td style=3D"padding:0px;color:black;font-size:11pt;font-family:Calibri,s=
+ans-serif;vertical-align:bottom;border:none"></td>
+ </tr>
+ <tr height=3D"20" style=3D"height:15pt">
+  <td height=3D"20" class=3D"gmail-xl72" style=3D"height:15pt;border-top:no=
+ne;color:red;font-size:9pt;vertical-align:middle;border-right:0.5pt solid r=
+gb(0,0,253);border-bottom:0.5pt solid rgb(0,0,253);border-left:0.5pt solid =
+rgb(0,0,253);background:yellow;padding:0px;font-family:Calibri,sans-serif">=
+29 Su</td>
+  <td colspan=3D"2" class=3D"gmail-xl115" style=3D"border-left:none;color:b=
+lue;font-size:9pt;text-align:center;vertical-align:middle;border-top:0.5pt =
+solid rgb(0,0,253);border-right:0.5pt solid rgb(0,0,253);border-bottom:0.5p=
+t solid rgb(0,0,253);background:yellow;padding:0px;font-family:Calibri,sans=
+-serif">=C2=A0</td>
+  <td colspan=3D"3" class=3D"gmail-xl117" style=3D"color:black;font-size:9p=
+t;text-align:center;vertical-align:middle;border-top:0.5pt solid rgb(0,0,25=
+3);border-right:none;border-bottom:0.5pt solid rgb(0,0,253);border-left:non=
+e;background:yellow;padding:0px;font-family:Calibri,sans-serif">=C2=A0</td>
+  <td colspan=3D"2" class=3D"gmail-xl118" style=3D"color:red;font-size:9pt;=
+font-weight:700;text-align:right;vertical-align:middle;border-top:0.5pt sol=
+id rgb(0,0,253);border-right:none;border-bottom:0.5pt solid rgb(0,0,253);bo=
+rder-left:none;background:yellow;padding:0px;font-family:Calibri,sans-serif=
+">=C2=A0</td>
+  <td colspan=3D"2" class=3D"gmail-xl119" style=3D"color:windowtext;font-si=
+ze:9pt;text-align:center;vertical-align:middle;border-top:0.5pt solid rgb(0=
+,0,253);border-right:none;border-bottom:0.5pt solid rgb(0,0,253);border-lef=
+t:none;background:yellow;padding:0px;font-family:Calibri,sans-serif">=C2=A0=
+</td>
+  <td colspan=3D"2" class=3D"gmail-xl117" style=3D"color:black;font-size:9p=
+t;text-align:center;vertical-align:middle;border-top:0.5pt solid rgb(0,0,25=
+3);border-right:none;border-bottom:0.5pt solid rgb(0,0,253);border-left:non=
+e;background:yellow;padding:0px;font-family:Calibri,sans-serif">=C2=A0</td>
+  <td colspan=3D"2" class=3D"gmail-xl117" style=3D"border-right:0.5pt solid=
+ rgb(0,0,253);color:black;font-size:9pt;text-align:center;vertical-align:mi=
+ddle;border-top:0.5pt solid rgb(0,0,253);border-bottom:0.5pt solid rgb(0,0,=
+253);border-left:none;background:yellow;padding:0px;font-family:Calibri,san=
+s-serif">=C2=A0</td>
+  <td class=3D"gmail-xl71" align=3D"right" style=3D"padding:0px;color:black=
+;font-size:11pt;font-family:Calibri,sans-serif;vertical-align:bottom;border=
+:none">00:00</td>
+  <td class=3D"gmail-xl73" style=3D"background:yellow;padding:0px;color:bla=
+ck;font-size:11pt;font-family:Calibri,sans-serif;vertical-align:bottom;bord=
+er:none">=C2=A0</td>
+ </tr>
+ <tr height=3D"20" style=3D"height:15pt">
+  <td height=3D"20" class=3D"gmail-xl74" style=3D"height:15pt;border-top:no=
+ne;color:blue;font-size:9pt;vertical-align:middle;border-right:0.5pt solid =
+rgb(0,0,253);border-bottom:0.5pt solid rgb(0,0,253);border-left:0.5pt solid=
+ rgb(0,0,253);background:rgb(146,208,80);padding:0px;font-family:Calibri,sa=
+ns-serif">30 Mo</td>
+  <td colspan=3D"2" class=3D"gmail-xl134" style=3D"border-left:none;color:b=
+lue;font-size:9pt;text-align:center;vertical-align:middle;border-top:0.5pt =
+solid rgb(0,0,253);border-right:0.5pt solid rgb(0,0,253);border-bottom:0.5p=
+t solid rgb(0,0,253);background:rgb(146,208,80);padding:0px;font-family:Cal=
+ibri,sans-serif">=C2=A0</td>
+  <td colspan=3D"3" class=3D"gmail-xl136" style=3D"color:black;font-size:9p=
+t;text-align:center;vertical-align:middle;border-top:0.5pt solid rgb(0,0,25=
+3);border-right:none;border-bottom:0.5pt solid rgb(0,0,253);border-left:non=
+e;background:rgb(146,208,80);padding:0px;font-family:Calibri,sans-serif">=
+=C2=A0</td>
+  <td colspan=3D"2" class=3D"gmail-xl137" style=3D"color:red;font-size:9pt;=
+font-weight:700;text-align:right;vertical-align:middle;border-top:0.5pt sol=
+id rgb(0,0,253);border-right:none;border-bottom:0.5pt solid rgb(0,0,253);bo=
+rder-left:none;background:rgb(146,208,80);padding:0px;font-family:Calibri,s=
+ans-serif">=C2=A0</td>
+  <td colspan=3D"2" class=3D"gmail-xl138" style=3D"color:windowtext;font-si=
+ze:9pt;text-align:center;vertical-align:middle;border-top:0.5pt solid rgb(0=
+,0,253);border-right:none;border-bottom:0.5pt solid rgb(0,0,253);border-lef=
+t:none;background:rgb(146,208,80);padding:0px;font-family:Calibri,sans-seri=
+f">=C2=A0</td>
+  <td colspan=3D"2" class=3D"gmail-xl136" style=3D"color:black;font-size:9p=
+t;text-align:center;vertical-align:middle;border-top:0.5pt solid rgb(0,0,25=
+3);border-right:none;border-bottom:0.5pt solid rgb(0,0,253);border-left:non=
+e;background:rgb(146,208,80);padding:0px;font-family:Calibri,sans-serif">=
+=C2=A0</td>
+  <td colspan=3D"2" class=3D"gmail-xl136" style=3D"border-right:0.5pt solid=
+ rgb(0,0,253);color:black;font-size:9pt;text-align:center;vertical-align:mi=
+ddle;border-top:0.5pt solid rgb(0,0,253);border-bottom:0.5pt solid rgb(0,0,=
+253);border-left:none;background:rgb(146,208,80);padding:0px;font-family:Ca=
+libri,sans-serif">=C2=A0</td>
+  <td class=3D"gmail-xl71" align=3D"right" style=3D"padding:0px;color:black=
+;font-size:11pt;font-family:Calibri,sans-serif;vertical-align:bottom;border=
+:none">00:00</td>
+  <td class=3D"gmail-xl75" style=3D"background:rgb(146,208,80);padding:0px;=
+color:black;font-size:11pt;font-family:Calibri,sans-serif;vertical-align:bo=
+ttom;border:none">=C2=A0</td>
+ </tr>
+ <tr height=3D"20" style=3D"height:15pt">
+  <td height=3D"20" class=3D"gmail-xl74" style=3D"height:15pt;border-top:no=
+ne;color:blue;font-size:9pt;vertical-align:middle;border-right:0.5pt solid =
+rgb(0,0,253);border-bottom:0.5pt solid rgb(0,0,253);border-left:0.5pt solid=
+ rgb(0,0,253);background:rgb(146,208,80);padding:0px;font-family:Calibri,sa=
+ns-serif">31 Tu</td>
+  <td colspan=3D"2" class=3D"gmail-xl134" style=3D"border-left:none;color:b=
+lue;font-size:9pt;text-align:center;vertical-align:middle;border-top:0.5pt =
+solid rgb(0,0,253);border-right:0.5pt solid rgb(0,0,253);border-bottom:0.5p=
+t solid rgb(0,0,253);background:rgb(146,208,80);padding:0px;font-family:Cal=
+ibri,sans-serif">=C2=A0</td>
+  <td colspan=3D"3" class=3D"gmail-xl136" style=3D"color:black;font-size:9p=
+t;text-align:center;vertical-align:middle;border-top:0.5pt solid rgb(0,0,25=
+3);border-right:none;border-bottom:0.5pt solid rgb(0,0,253);border-left:non=
+e;background:rgb(146,208,80);padding:0px;font-family:Calibri,sans-serif">=
+=C2=A0</td>
+  <td colspan=3D"2" class=3D"gmail-xl137" style=3D"color:red;font-size:9pt;=
+font-weight:700;text-align:right;vertical-align:middle;border-top:0.5pt sol=
+id rgb(0,0,253);border-right:none;border-bottom:0.5pt solid rgb(0,0,253);bo=
+rder-left:none;background:rgb(146,208,80);padding:0px;font-family:Calibri,s=
+ans-serif">=C2=A0</td>
+  <td colspan=3D"2" class=3D"gmail-xl138" style=3D"color:windowtext;font-si=
+ze:9pt;text-align:center;vertical-align:middle;border-top:0.5pt solid rgb(0=
+,0,253);border-right:none;border-bottom:0.5pt solid rgb(0,0,253);border-lef=
+t:none;background:rgb(146,208,80);padding:0px;font-family:Calibri,sans-seri=
+f">=C2=A0</td>
+  <td colspan=3D"2" class=3D"gmail-xl136" style=3D"color:black;font-size:9p=
+t;text-align:center;vertical-align:middle;border-top:0.5pt solid rgb(0,0,25=
+3);border-right:none;border-bottom:0.5pt solid rgb(0,0,253);border-left:non=
+e;background:rgb(146,208,80);padding:0px;font-family:Calibri,sans-serif">=
+=C2=A0</td>
+  <td colspan=3D"2" class=3D"gmail-xl136" style=3D"border-right:0.5pt solid=
+ rgb(0,0,253);color:black;font-size:9pt;text-align:center;vertical-align:mi=
+ddle;border-top:0.5pt solid rgb(0,0,253);border-bottom:0.5pt solid rgb(0,0,=
+253);border-left:none;background:rgb(146,208,80);padding:0px;font-family:Ca=
+libri,sans-serif">=C2=A0</td>
+  <td class=3D"gmail-xl71" align=3D"right" style=3D"padding:0px;color:black=
+;font-size:11pt;font-family:Calibri,sans-serif;vertical-align:bottom;border=
+:none">00:00</td>
+  <td class=3D"gmail-xl75" style=3D"background:rgb(146,208,80);padding:0px;=
+color:black;font-size:11pt;font-family:Calibri,sans-serif;vertical-align:bo=
+ttom;border:none">=C2=A0</td>
+ </tr>
+
+</tbody></table></div>
+
+--0000000000002698a2062b410486--
