@@ -77,7 +77,9 @@
     </style>
 </head>
 <body>
-
+<a href="{{ route('holidays.index') }}" class="btn btn-outline-primary mb-3">
+    <i class="bi bi-calendar-event"></i> Manage Holidays & Working Days
+</a>
     <form action="{{ route('upload.m_excel') }}" method="POST"  target="_blank" enctype="multipart/form-data" class="upload-container">
         @csrf
         <h2>Upload Attendance Files</h2>
