@@ -80,6 +80,9 @@ class AttendanceCalculator
 
             $extra = 0;
             $status = 'Full Day';
+            // 2. Holiday / Sunday / 4th Saturday → ALL hours = extra
+            $workingSaturdays = $this->holidayService->getWorkingSaturdays();
+            $isWorkingSaturday = in_array($date, array_column($workingSaturdays, 'date'));
 
             // 1. Night Shift - ALL hours are extra
             if (str_contains($record->date, '(Night)')) {
@@ -88,12 +91,14 @@ class AttendanceCalculator
             }
             // 2. Holiday / Sunday / 4th Saturday → ALL hours = extra
             else if ($isHoliday || $carbonDate->isSunday() || 
-                    ($carbonDate->isSaturday() && $carbonDate->weekOfMonth === 4 && $carbonDate->month !== 10 && $carbonDate->month !== 8)) {
+                    ($carbonDate->isSaturday() && $carbonDate->weekOfMonth === 4  && !$isWorkingSaturday)) {
                 $extra = $worked;
                 if ($carbonDate->isSunday()) {
                     $status = 'Holiday (Sunday)';
                 } elseif ($carbonDate->isSaturday() && $carbonDate->weekOfMonth === 4) {
-                    $status = 'Holiday (4th Sat)';
+                    $status = $isWorkingSaturday 
+                        ? 'Working Saturday' 
+                        : 'Holiday (4th Sat)';
                 } else {
                     $status = 'Holiday';
                 }

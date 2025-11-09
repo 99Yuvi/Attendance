@@ -1,5 +1,5 @@
 # Attendance System - Refactored Architecture
-
+php artisan db:seed --class=HolidaysTableSeeder
 ## 🎯 What Changed?
 
 Your **497-line monolithic controller** has been refactored into a **clean, maintainable architecture** following industry best practices.

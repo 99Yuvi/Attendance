@@ -5,13 +5,13 @@ use App\Http\Controllers\HolidayController;
 use App\Http\Controllers\AttendanceController;
 
 // Main routes
-Route::get('/', function () {
-    return view('welcome');
-});
+// Route::get('/', function () {
+//     return view('welcome');
+// });
 
 // Attendance routes
 Route::get('/download-pdf', [AttendanceController::class, 'downloadPdf'])->name('attendance.download.pdf');
-Route::get('/m-upload', [AttendanceController::class, 'uploadMultiple'])->name('upload.form');
+Route::get('/', [AttendanceController::class, 'uploadMultiple'])->name('upload.form');
 Route::post('/m-upload', [AttendanceController::class, 'uploadMultipleExcel'])->name('upload.m_excel');
 
 // Holiday management routes
