@@ -2,3 +2,4 @@
 !private/
 !public/
 !.gitignore
+!holidays.json  # Add this line to track holidays.json
