@@ -24,7 +24,7 @@
 {{-- ── Top nav ── --}}
 <header class="bg-white/90 backdrop-blur border-b border-slate-200 h-14 flex items-center px-6 sticky top-0 z-20">
     <a href="{{ route('dashboard') }}" class="flex items-center gap-3 hover:opacity-80 transition-opacity">
-        <img src="/99isolutions.png" alt="99iSolutions" class="h-7 w-auto">
+        <img src="{{ asset('99isolutions.png') }}" alt="99iSolutions" class="h-7 w-auto">
         <div class="w-px h-5 bg-slate-200"></div>
         <span class="font-semibold text-slate-800 text-base">Attendance Calculator</span>
     </a>
@@ -100,7 +100,7 @@
 </main>
 
 <footer class="text-center py-6 text-xs text-slate-400">
-    <img src="/99isolutions.png" alt="" class="h-4 w-auto mx-auto mb-1.5 opacity-40">
+    <img src="{{ asset('99isolutions.png') }}" alt="" class="h-4 w-auto mx-auto mb-1.5 opacity-40">
     99iSolutions &nbsp;·&nbsp; Attendance Calculator
 </footer>
 

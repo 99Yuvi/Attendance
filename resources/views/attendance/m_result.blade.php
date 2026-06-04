@@ -108,7 +108,7 @@
         </a>
 
         <div class="flex items-center gap-2 sm:gap-3 min-w-0 flex-1">
-            <img src="/99isolutions.png" alt="99iSolutions" class="h-6 sm:h-7 w-auto shrink-0">
+            <img src="{{ asset('99isolutions.png') }}" alt="99iSolutions" class="h-6 sm:h-7 w-auto shrink-0">
             <div class="w-px h-5 bg-slate-200 shrink-0 hidden sm:block"></div>
             <span class="font-semibold text-slate-800 text-sm sm:text-base truncate">Attendance Report</span>
         </div>
@@ -435,7 +435,7 @@
     </main>
 
     <footer class="text-center py-8 text-xs text-slate-400 no-print">
-        <img src="/99isolutions.png" alt="99iSolutions" class="h-5 w-auto mx-auto mb-2 opacity-50">
+        <img src="{{ asset('99isolutions.png') }}" alt="99iSolutions" class="h-5 w-auto mx-auto mb-2 opacity-50">
         99iSolutions &nbsp;·&nbsp; Attendance Calculator
     </footer>
 

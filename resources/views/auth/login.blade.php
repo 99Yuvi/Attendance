@@ -25,7 +25,7 @@
 
         {{-- Logo --}}
         <div class="text-center mb-8">
-            <img src="/99isolutions.png" alt="99iSolutions" class="h-10 w-auto mx-auto mb-3">
+            <img src="{{ asset('99isolutions.png') }}" alt="99iSolutions" class="h-10 w-auto mx-auto mb-3">
             <h1 class="text-xl font-semibold text-slate-900">HR Panel Login</h1>
             <p class="text-sm text-slate-500 mt-1">Attendance Calculator</p>
         </div>
