@@ -31,18 +31,48 @@
 <body class="min-h-screen antialiased">
 
     {{-- ── Top bar ── --}}
-    <header class="bg-white/80 backdrop-blur border-b border-slate-200 h-14 flex items-center px-6 sticky top-0 z-10">
-        <div class="flex items-center gap-3">
+    <header class="bg-white/90 backdrop-blur border-b border-slate-200 h-14 flex items-center px-6 sticky top-0 z-20">
+        <a href="{{ route('dashboard') }}" class="flex items-center gap-3 hover:opacity-80 transition-opacity">
             <img src="/99isolutions.png" alt="99iSolutions" class="h-7 w-auto">
             <div class="w-px h-5 bg-slate-200"></div>
             <span class="font-semibold text-slate-800 text-base">Attendance Calculator</span>
-        </div>
-        <nav class="ml-auto">
-            <a href="{{ route('holidays.index') }}"
-               class="inline-flex items-center gap-1.5 text-sm text-slate-600 border border-slate-200 bg-white rounded-md px-3 py-1.5 hover:bg-slate-50 hover:text-slate-900 transition-colors shadow-sm">
-                <i data-lucide="calendar-days" class="w-4 h-4"></i>
-                Manage Holidays
-            </a>
+        </a>
+        <nav class="ml-auto flex items-center gap-0.5">
+            @if(session('hr_authenticated'))
+                @foreach([
+                    ['route' => 'dashboard',       'icon' => 'layout-dashboard', 'label' => 'Dashboard'],
+                    ['route' => 'employees.index', 'icon' => 'users',            'label' => 'Employees'],
+                    ['route' => 'shifts.index',    'icon' => 'clock',            'label' => 'Shifts'],
+                    ['route' => 'upload.form',     'icon' => 'upload',           'label' => 'Calculate'],
+                ] as $item)
+                    <a href="{{ route($item['route']) }}"
+                       class="inline-flex items-center gap-1.5 text-sm px-3 py-1.5 rounded-md transition-colors
+                              {{ request()->routeIs($item['route']) ? 'bg-slate-100 text-slate-900 font-medium' : 'text-slate-500 hover:text-slate-800 hover:bg-slate-50' }}">
+                        <i data-lucide="{{ $item['icon'] }}" class="w-4 h-4"></i>
+                        <span class="hidden sm:inline">{{ $item['label'] }}</span>
+                    </a>
+                @endforeach
+                <div class="w-px h-5 bg-slate-200 mx-1"></div>
+                <form action="{{ route('logout') }}" method="POST">
+                    @csrf
+                    <button type="submit"
+                            class="inline-flex items-center gap-1.5 text-sm px-3 py-1.5 rounded-md text-slate-500 hover:text-red-600 hover:bg-red-50 transition-colors">
+                        <i data-lucide="log-out" class="w-4 h-4"></i>
+                        <span class="hidden sm:inline">Logout</span>
+                    </button>
+                </form>
+            @else
+                <span class="text-sm text-slate-500 px-3 py-1.5">
+                    <i data-lucide="upload" class="w-4 h-4 inline mr-1"></i>
+                    <span class="hidden sm:inline font-medium text-slate-700">Attendance Calculator</span>
+                </span>
+                <div class="w-px h-5 bg-slate-200 mx-1"></div>
+                <a href="{{ route('login') }}"
+                   class="inline-flex items-center gap-1.5 text-sm px-3 py-1.5 rounded-md text-slate-500 hover:text-slate-800 hover:bg-slate-50 transition-colors">
+                    <i data-lucide="log-in" class="w-4 h-4"></i>
+                    <span class="hidden sm:inline">HR Login</span>
+                </a>
+            @endif
         </nav>
     </header>
 
@@ -108,7 +138,7 @@
                     </p>
                 </div>
 
-                <form action="{{ route('upload.m_excel') }}" method="POST" target="_blank"
+                <form action="{{ route('upload.m_excel') }}" method="POST"
                       enctype="multipart/form-data" id="upload-form">
                     @csrf
 
@@ -117,7 +147,7 @@
                         {{-- Drop zone -- bigger, more inviting --}}
                         <div class="p-5 pb-4">
                             <label for="attendance-files" id="drop-zone"
-                                   class="flex flex-col items-center justify-center w-full h-48 border-2 border-dashed border-slate-200 rounded-xl cursor-pointer transition-all hover:border-slate-400 hover:bg-slate-50/80 group">
+                                   class="flex flex-col items-center justify-center w-full h-36 sm:h-48 border-2 border-dashed border-slate-200 rounded-xl cursor-pointer transition-all hover:border-slate-400 hover:bg-slate-50/80 group">
 
                                 {{-- Icon --}}
                                 <div class="h-14 w-14 rounded-2xl bg-slate-100 group-hover:bg-slate-200 flex items-center justify-center mb-3 transition-colors drop-icon">
@@ -129,18 +159,7 @@
                                 </p>
                                 <p class="text-xs text-slate-400 mt-1.5">Excel or EML · Multiple files allowed</p>
 
-                                {{-- Format badges inside drop zone --}}
-                                <div class="flex items-center gap-2 mt-4">
-                                    <span class="inline-flex items-center gap-1 text-xs px-2 py-1 rounded bg-emerald-50 text-emerald-600 border border-emerald-200 font-medium">
-                                        <i data-lucide="table-2" class="w-3 h-3"></i> .xlsx
-                                    </span>
-                                    <span class="inline-flex items-center gap-1 text-xs px-2 py-1 rounded bg-emerald-50 text-emerald-600 border border-emerald-200 font-medium">
-                                        <i data-lucide="table-2" class="w-3 h-3"></i> .xls
-                                    </span>
-                                    <span class="inline-flex items-center gap-1 text-xs px-2 py-1 rounded bg-blue-50 text-blue-600 border border-blue-200 font-medium">
-                                        <i data-lucide="mail" class="w-3 h-3"></i> .eml
-                                    </span>
-                                </div>
+                                <p class="text-xs text-slate-300 mt-3">.xlsx &nbsp;·&nbsp; .xls &nbsp;·&nbsp; .eml</p>
                             </label>
                             <input type="file" name="attendance_file[]" id="attendance-files"
                                    multiple accept=".xlsx,.xls,.eml" class="hidden">
@@ -151,6 +170,12 @@
 
                         {{-- Validation errors --}}
                         @error('attendance_file.*')
+                            <div class="mx-5 mb-4 flex items-start gap-2 text-sm text-red-600 bg-red-50 border border-red-200 rounded-lg px-3 py-2.5">
+                                <i data-lucide="alert-circle" class="w-4 h-4 mt-0.5 shrink-0"></i>
+                                <span>{{ $message }}</span>
+                            </div>
+                        @enderror
+                        @error('file_error')
                             <div class="mx-5 mb-4 flex items-start gap-2 text-sm text-red-600 bg-red-50 border border-red-200 rounded-lg px-3 py-2.5">
                                 <i data-lucide="alert-circle" class="w-4 h-4 mt-0.5 shrink-0"></i>
                                 <span>{{ $message }}</span>
@@ -167,7 +192,7 @@
                         <div class="border-t border-slate-100 px-5 py-4 bg-slate-50/50">
                             <button type="submit"
                                     class="w-full h-11 bg-slate-700 hover:bg-slate-800 active:bg-slate-900 text-white text-sm font-semibold rounded-xl transition-colors flex items-center justify-center gap-2 shadow-sm">
-                                <i data-lucide="zap" class="w-4 h-4"></i>
+                                <i data-lucide="calculator" class="w-4 h-4"></i>
                                 Calculate Extra Hours
                             </button>
                         </div>
@@ -175,28 +200,27 @@
                 </form>
 
                 {{-- Hints --}}
-                <div class="flex items-center justify-center gap-4 mt-4">
-                    <p class="text-xs text-slate-400">
-                        <i data-lucide="external-link" class="w-3 h-3 inline-block mr-0.5 align-middle"></i>
-                        Opens in new tab
-                    </p>
-                    <span class="text-slate-300">·</span>
-                    <p class="text-xs text-slate-400">
-                        <i data-lucide="layers" class="w-3 h-3 inline-block mr-0.5 align-middle"></i>
+                <div class="flex items-center justify-center gap-4 mt-4 flex-wrap">
+                    <p class="text-xs text-slate-400 flex items-center gap-1">
+                        <i data-lucide="layers" class="w-3 h-3"></i>
                         Multiple months supported
                     </p>
                     <span class="text-slate-300">·</span>
-                    {{-- Manage Holidays as inline link too (more accessible than far-right corner) --}}
-                    <a href="{{ route('holidays.index') }}" class="text-xs text-slate-500 hover:text-slate-700 transition-colors">
-                        <i data-lucide="calendar-days" class="w-3 h-3 inline-block mr-0.5 align-middle"></i>
-                        Manage Holidays
-                    </a>
+                    <p class="text-xs text-slate-400 flex items-center gap-1">
+                        <i data-lucide="shield-check" class="w-3 h-3"></i>
+                        Employee rules applied automatically
+                    </p>
+                    <span class="text-slate-300">·</span>
+                    <p class="text-xs text-slate-400 flex items-center gap-1">
+                        <i data-lucide="file-down" class="w-3 h-3"></i>
+                        PDF download available
+                    </p>
                 </div>
 
                 {{-- Mobile-only: show "how it works" steps --}}
                 <div class="lg:hidden mt-8 space-y-3">
                     <p class="text-xs font-semibold text-slate-400 uppercase tracking-widest text-center">How it works</p>
-                    <div class="grid grid-cols-3 gap-3">
+                    <div class="grid grid-cols-1 xs:grid-cols-3 sm:grid-cols-3 gap-3">
                         @foreach([
                             ['1', 'Upload file', 'Excel or EML'],
                             ['2', 'Auto calculate', 'Holidays & shifts'],

@@ -28,14 +28,9 @@ class HolidayService
             return true;
         }
 
-        // 3. 4th Saturday = full extra, unless it's a working Saturday or in excluded months
-        if ($date->isSaturday() && $date->weekOfYear === 4) {
-            // Check if it's a working Saturday
+        // 3. 4th Saturday of the month = full extra, unless it's a working Saturday
+        if ($date->isSaturday() && $date->weekOfMonth === 4) {
             if ($this->storage->isWorkingSaturday($date->toDateString())) {
-                return false;
-            }
-            // Check if it's in excluded months (August or October)
-            if ($date->month === 10 || $date->month === 8) {
                 return false;
             }
             return true;

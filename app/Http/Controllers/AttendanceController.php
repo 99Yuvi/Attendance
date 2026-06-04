@@ -6,7 +6,9 @@ namespace App\Http\Controllers;
 
 use App\Domain\Attendance\Repositories\AttendanceRepositoryInterface;
 use App\Domain\Attendance\Services\AttendanceCalculator;
+use App\Domain\Attendance\Services\EmployeeStorageService;
 use App\Domain\Attendance\Services\HolidayService;
+use App\Domain\Attendance\Services\ShiftStorageService;
 use App\Infrastructure\Parsers\EmlParser;
 use App\Infrastructure\Parsers\ExcelParser;
 use App\Infrastructure\Parsers\ParserInterface;
@@ -31,6 +33,17 @@ class AttendanceController extends Controller
         $this->repository = $repository;
     }
 
+    public function dashboard()
+    {
+        $employeeService = app(EmployeeStorageService::class);
+        $shiftService    = app(ShiftStorageService::class);
+
+        return view('dashboard', [
+            'employeeCount' => count($employeeService->getAll()),
+            'shiftCount'    => count($shiftService->getAll()),
+        ]);
+    }
+
     public function uploadMultiple()
     {
         return view('attendance.m_upload');
@@ -48,49 +61,62 @@ class AttendanceController extends Controller
 
         Storage::makeDirectory('temp');
 
+        $errors = [];
+
         foreach ($request->file('attendance_file') as $file) {
-            $filePath = $file->getRealPath();
+            $filePath  = $file->getRealPath();
             $extension = strtolower($file->getClientOriginalExtension());
+            $fileName  = $file->getClientOriginalName();
 
             try {
-                $parser = $this->getParser($extension, $timeConverter);
+                $parser     = $this->getParser($extension, $timeConverter);
                 $attendance = $parser->parse($filePath);
-
-                // Optionally save to DB: $this->repository->save($attendance);
-
-                $result = $this->calculator->calculate($attendance);
+                $result     = $this->calculator->calculate($attendance);
 
                 $overallExtraDecimal += $this->extractExtraDecimalFromTotal($result['total_extra_hours']);
-
                 $allResultsByMonth->push($result);
             } catch (\Exception $e) {
                 Log::error('File Processing Error: ' . $e->getMessage());
-                continue;
+                $errors[] = "Could not process \"{$fileName}\": " . $e->getMessage();
             }
+        }
+
+        // If ALL files failed, redirect back with errors
+        if ($allResultsByMonth->isEmpty()) {
+            return redirect()->route('upload.form')
+                ->withErrors(['file_error' => $errors[0] ?? 'Could not process any of the uploaded files. Please check the file format.']);
         }
 
         $overallTotalExtra = $timeConverter->decimalToHoursMinutes($overallExtraDecimal);
         $allResultsByMonth = $allResultsByMonth->sortByDesc('sort_date')->values();
 
         session([
-            'dataByMonth' => $allResultsByMonth->toArray(),
+            'dataByMonth'      => $allResultsByMonth->toArray(),
             'overallTotalExtra' => $overallTotalExtra,
         ]);
 
         return view('attendance.m_result', [
-            'dataByMonth' => $allResultsByMonth,
+            'dataByMonth'      => $allResultsByMonth,
             'overallTotalExtra' => $overallTotalExtra,
+            'partialErrors'    => $errors,
         ]);
     }
 
     public function downloadPdf(Request $request)
     {
-        $dataByMonth = session('dataByMonth');
+        $dataByMonth       = session('dataByMonth');
         $overallTotalExtra = session('overallTotalExtra');
+
+        if (empty($dataByMonth)) {
+            return redirect()->route('upload.form')
+                ->withErrors(['file_error' => 'No report data found. Please upload a file first.']);
+        }
+
         $pdf_name = $dataByMonth[0]['name'] ?? 'attendance';
 
-        $pdf = Pdf::loadView('attendance.m_result', compact('dataByMonth', 'overallTotalExtra'));
-        return $pdf->download($pdf_name . '.pdf');
+        $pdf = Pdf::loadView('attendance.pdf', compact('dataByMonth', 'overallTotalExtra'))
+            ->setPaper('a4', 'portrait');
+        return $pdf->download($pdf_name . '_attendance.pdf');
     }
 
     private function getParser(string $extension, TimeConverter $timeConverter): ParserInterface
