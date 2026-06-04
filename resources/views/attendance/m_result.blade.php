@@ -148,7 +148,12 @@
                     <p class="text-xs font-medium text-slate-400 uppercase tracking-wide mb-1">
                         Total Extra Hours — All Files Combined
                     </p>
-                    <p class="text-2xl sm:text-3xl font-semibold text-slate-900">{{ $overallTotalExtra }}</p>
+                    @php
+                        preg_match('/(\d+) hrs (\d+) mins/', $overallTotalExtra, $ot);
+                        $otH = (int)($ot[1] ?? 0); $otM = (int)($ot[2] ?? 0);
+                        $otDisplay = $otH > 0 ? "{$otH}h " . str_pad($otM,2,'0',STR_PAD_LEFT) . "m" : "{$otM}m";
+                    @endphp
+                    <p class="text-2xl sm:text-3xl font-bold text-green-700">{{ $otDisplay }}</p>
                 </div>
                 <div class="h-10 w-10 sm:h-12 sm:w-12 rounded-xl bg-green-50 flex items-center justify-center shrink-0">
                     <i data-lucide="trending-up" class="w-5 h-5 sm:w-6 sm:h-6 text-green-600"></i>
@@ -353,16 +358,31 @@
                         <h2 class="text-base font-semibold text-slate-900">{{ $data['month'] }}</h2>
                         <p class="text-xs text-slate-400 mt-0.5">
                             {{ $data['name'] }} &nbsp;·&nbsp; {{ $data['dept'] }}
-                            &nbsp;·&nbsp; {{ $workingCount }} working day{{ $workingCount !== 1 ? 's' : '' }}
-                            @if($leaveCount > 0)
-                                &nbsp;·&nbsp; <span class="text-rose-500">{{ $leaveCount }} leave{{ $leaveCount !== 1 ? 's' : '' }}</span>
-                            @endif
                         </p>
+                        <div class="flex items-center gap-3 mt-1.5">
+                            <span class="inline-flex items-center gap-1 text-xs text-slate-500 bg-slate-100 rounded px-1.5 py-0.5">
+                                <i data-lucide="calendar-check" class="w-3 h-3"></i>
+                                {{ $workingCount }} present
+                            </span>
+                            @if($leaveCount > 0)
+                            <span class="inline-flex items-center gap-1 text-xs text-rose-600 bg-rose-50 border border-rose-200 rounded px-1.5 py-0.5">
+                                <i data-lucide="calendar-x" class="w-3 h-3"></i>
+                                {{ $leaveCount }} absent
+                            </span>
+                            @endif
+                        </div>
                     </div>
                 </div>
                 <div class="text-right shrink-0">
                     <p class="text-xs text-slate-400">Extra Hours</p>
-                    <p class="text-lg font-semibold text-green-700 mt-0.5">{{ $data['total_extra_hours'] }}</p>
+                    @php
+                        preg_match('/(\d+) hrs (\d+) mins/', $data['total_extra_hours'], $mex);
+                        $mxH = (int)($mex[1] ?? 0); $mxM = (int)($mex[2] ?? 0);
+                        $mxDisplay = $mxH > 0
+                            ? "{$mxH}h " . str_pad($mxM, 2, '0', STR_PAD_LEFT) . "m"
+                            : "{$mxM}m";
+                    @endphp
+                    <p class="text-lg font-semibold text-green-700 mt-0.5">{{ $mxDisplay }}</p>
                 </div>
             </div>
 
@@ -388,15 +408,25 @@
                             $label    = $statusLabels[$row->status] ?? $row->status;
                             $isLeave  = $row->status === 'Leave';
 
-                            // Parse extra hours into h and m
+                            // Parse extra hours
                             preg_match('/(\d+) hrs (\d+) mins/', $row->extra_hours, $em);
-                            $extraH = (int)($em[1] ?? 0);
-                            $extraM = (int)($em[2] ?? 0);
+                            $extraH   = (int)($em[1] ?? 0);
+                            $extraM   = (int)($em[2] ?? 0);
                             $hasExtra = $extraH > 0 || $extraM > 0;
-                            // Format: hide leading zeros  →  "2 hrs 04 mins" or "32 mins"
                             $extraDisplay = $extraH > 0
                                 ? "{$extraH}h " . str_pad($extraM, 2, '0', STR_PAD_LEFT) . "m"
                                 : "{$extraM}m";
+
+                            // Compact worked hours: "09 hrs 02 mins" → "9h 02m"
+                            $workedCompact = '';
+                            if (!$isLeave) {
+                                preg_match('/(\d+) hrs (\d+) mins/', $row->worked_hours, $wm);
+                                $wH = (int)($wm[1] ?? 0);
+                                $wM = (int)($wm[2] ?? 0);
+                                $workedCompact = $wH > 0
+                                    ? "{$wH}h " . str_pad($wM, 2, '0', STR_PAD_LEFT) . "m"
+                                    : "{$wM}m";
+                            }
                         @endphp
                         <tr class="{{ $rowTint }} hover:brightness-95 transition-all">
                             <td class="px-3 sm:px-4 py-3 font-medium text-slate-800 text-xs sm:text-sm whitespace-nowrap">{{ $row->date }}</td>
@@ -407,7 +437,7 @@
                                 {{ $isLeave ? '—' : $row->out_time }}
                             </td>
                             <td class="px-3 sm:px-4 py-3 text-slate-600 text-xs sm:text-sm whitespace-nowrap hidden md:table-cell">
-                                {{ $isLeave ? '—' : $row->worked_hours }}
+                                {{ $isLeave ? '—' : $workedCompact }}
                             </td>
                             <td class="px-3 sm:px-4 py-3 whitespace-nowrap">
                                 @if($isLeave)
