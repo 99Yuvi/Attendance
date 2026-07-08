@@ -208,7 +208,7 @@
                 <p class="text-sm text-amber-700">
                     No profile configured for <strong>{{ $dataByMonth[0]['name'] ?? '' }}</strong> —
                     global defaults applied for some months (Sunday off, 4th Saturday off, 8h 55m full day).
-                    <a href="/employees" class="underline font-medium">Configure profile →</a>
+                    <a href="{{ route('employees.index') }}" class="underline font-medium">Configure profile →</a>
                 </p>
             </div>
             @endif

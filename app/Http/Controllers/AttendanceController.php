@@ -52,7 +52,12 @@ class AttendanceController extends Controller
     public function uploadMultipleExcel(Request $request)
     {
         $request->validate([
-            'attendance_file.*' => 'required|file|mimes:xlsx,xls,eml',
+            'attendance_file.*' => ['required', 'file', function ($attribute, $value, $fail) {
+                $extension = strtolower($value->getClientOriginalExtension());
+                if (!in_array($extension, ['xlsx', 'xls', 'eml'])) {
+                    $fail('The ' . $attribute . ' field must be a file of type: xlsx, xls, eml.');
+                }
+            }],
         ]);
 
         $timeConverter = new TimeConverter();

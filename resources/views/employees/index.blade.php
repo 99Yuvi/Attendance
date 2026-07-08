@@ -524,7 +524,7 @@ function openWizard(empId, empName) {
 
     document.getElementById('wizard-employee-name').textContent = empName;
     document.getElementById('wizard-form').action =
-        '/employees/' + empId + '/profiles';
+        '{{ route('employees.profiles.store', ['employeeId' => '__EMP_ID__']) }}'.replace('__EMP_ID__', empId);
 
     // Reset form — default to "Always apply" checked
     document.getElementById('wizard-form').reset();

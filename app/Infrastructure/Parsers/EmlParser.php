@@ -164,7 +164,11 @@ if ($dateRange) {
     {
         $t = trim($t);
         if ($t === '' || preg_match('/^(#VALUE!|LATE NIGHT|STAY|########|EXTRA|\+.*)$/i', $t)) return null;
-        return preg_match('/^\d{2}:\d{2}$/', $t) ? $t : null;
+        // Hour may be a single digit without a leading zero (e.g. "9:43")
+        if (preg_match('/^(\d{1,2}):(\d{2})$/', $t, $m)) {
+            return sprintf('%02d:%02d', (int) $m[1], (int) $m[2]);
+        }
+        return null;
     }
 
     private function isOvernight(string $time): bool
